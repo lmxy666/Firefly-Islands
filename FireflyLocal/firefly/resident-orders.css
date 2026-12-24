@@ -1,0 +1,31 @@
+#resident-talk{
+  position:fixed;top:calc(78px + env(safe-area-inset-top,0px));right:var(--edge);z-index:11;
+  box-sizing:border-box;background:#343047f7;color:#fff6df;border:2px solid #211e35;border-radius:23px 19px 26px 20px;
+  box-shadow:0 4px 0 #211e3577,0 10px 32px #22133438,inset 0 0 0 1px #ffefd61f;
+  font:500 14px/1.55 "Shantell Sans","Microsoft Yahei",sans-serif;
+}
+#resident-talk{width:min(334px,calc(100vw - 24px));padding:15px;max-height:calc(100dvh - 180px);overflow:auto;touch-action:pan-y}
+#resident-talk [hidden],#resident-talk[hidden]{display:none!important}
+#resident-talk header,#resident-talk form,#resident-talk .examples{display:flex;align-items:center;gap:7px}
+#resident-talk header img{height:41px;width:41px}
+#resident-talk header strong{font-size:17px;letter-spacing:1px;margin-right:8px}
+#resident-talk small{font-size:12px;color:#ded4ce}
+#resident-talk .reply,#resident-talk .said{margin:11px 0 0;padding:10px 12px;border-radius:5px 14px 14px 14px;overflow-wrap:anywhere}
+#resident-talk .reply{color:#392d36;background:#fff1d7}
+#resident-talk .said{background:#516967;border-radius:13px 5px 13px 13px;width:fit-content;max-width:84%;margin-left:auto}
+#resident-talk button{font-weight:600;transition:filter .15s,transform .15s}
+#resident-talk button{border-radius:12px;padding:7px 10px;background:#554e6b;font-size:13px;text-align:center}
+#resident-talk button:disabled{opacity:.45;cursor:default}
+#resident-talk button:hover:not(:disabled){filter:brightness(1.14);transform:translateY(-1px)}
+#resident-talk header button{margin-left:auto;font:22px/1 sans-serif;border-radius:50%;width:30px;height:30px;padding:0}
+#resident-talk form,#resident-talk .examples{margin-top:12px}
+#resident-talk .examples{flex-wrap:wrap;gap:5px}
+#resident-talk .examples button{padding:6px 8px;flex:auto}
+#resident-talk input{flex:1;min-width:0;box-sizing:border-box;background:#27223b;color:#fff5d9;border:1px solid #7c7089;font:inherit;padding:8px 10px;border-radius:13px;user-select:text;touch-action:manipulation}
+#resident-talk input::placeholder{color:#c1b6c6;font-size:13px}
+#resident-talk form button{background:#ffd184;color:#462835;padding:9px 14px}
+#resident-speaker{position:fixed;left:-7px;top:-14px;border:7px solid transparent;border-top:10px solid #ffd47b;filter:drop-shadow(0 2px 1px #30243e);z-index:4;pointer-events:none}
+@media(max-width:600px),(max-height:600px){
+  #resident-talk{top:66px;padding:11px;width:min(282px,calc(100vw - 24px));max-height:calc(100dvh - 108px);font-size:13px}
+  #resident-talk .examples button{padding:6px;font-size:12px}
+}

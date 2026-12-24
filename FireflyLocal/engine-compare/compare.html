@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小岛引擎实测对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#23312c;font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1340px;margin:auto;padding:clamp(18px,4vw,60px)}h1{margin:0;font-size:clamp(26px,3.5vw,44px)}p{margin:6px 0 16px}
+.bar,.views{display:flex;gap:12px;align-items:center}.bar{justify-content:space-between;flex-wrap:wrap}.views button{cursor:pointer;padding:6px 14px;font:inherit;border-radius:6px;border:1px solid #879991;background:transparent;color:#23312c}
+button[aria-pressed=true]{background:#24463b;color:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:16px 0 4px}figcaption{font-weight:650;margin:4px 0}
+.image{aspect-ratio:3/2;background:#dfe6df;display:grid;place-items:center;border-radius:8px;overflow:hidden;color:#42544c}
+img{width:100%;display:block}table{width:100%;border-collapse:collapse;margin:18px 0;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:8px 4px;border-bottom:1px solid #ccd4cc}th{font-size:14px}a{color:#225e49}small{color:#52625a}.scroll{overflow:auto}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:0}td,th{min-width:98px}}
+</style>
+</head><body><main>
+<div class="bar"><h1>小岛引擎实测对照</h1><div class="views"><button data-view="" aria-pressed="true">全景</button><button data-view="-detail" aria-pressed="false">屋瓦近景</button></div></div>
+<p>相同的建筑、松树和地面网格，固定下午光照。两个渲染器各自处理材质和阴影。</p>
+<div class="grid"><figure><figcaption>Three.js · WebGL</figcaption><div class="image" id="three"></div></figure><figure><figcaption>Unity · URP</figcaption><div class="image" id="unity"></div></figure></div>
+<div class="scroll"><table><thead><tr><th>场景</th><th>静止均帧</th><th>旋转均帧</th><th>旋转 P95 帧耗时</th><th>实际显卡</th></tr></thead><tbody></tbody></table></div>
+<small>对照场景内部渲染分辨率为 960 × 640，共 12,667 个三角面，目标 60 FPS。P95 表示 95% 的采样帧用时在该值以内。完整小岛另含草木、水体与后期处理，使用游戏自己的画质策略。</small>
+<p><a href="./">转动对照场景</a>　<a href="../firefly/?view=houses">打开完整小岛</a></p>
+</main><script type="module">
+const engines=['three','unity'],labels={three:'Three.js 对照',unity:'Unity 对照',game:'Three.js 完整小岛'};
+function show(view){
+  for(const id of engines){
+    const box=document.getElementById(id),img=new Image();
+    img.alt=labels[id]+(view?'近景':'全景');img.onload=()=>box.replaceChildren(img);
+    img.onerror=()=>{box.textContent='尚无该引擎的实机截图'};img.src='./results/'+id+view+'.png';
+  }
+  for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.view===view));
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>show(b.dataset.view);
+show('');
+const avg=s=>Math.round(1000*s.length/s.reduce((a,b)=>a+b,0))+' FPS';
+for(const id of [...engines,'game']){
+  let cells=[labels[id],'待测','待测','待测','—'];
+  try{
+    const res=await fetch('./results/'+id+'.json',{cache:'no-store'});if(!res.ok)throw Error();
+    const d=await res.json();const tail=[...d.orbit].sort((a,b)=>a-b)[Math.ceil(.95*d.orbit.length)-1];
+    cells=[labels[id],avg(d.still),avg(d.orbit),tail.toFixed(1)+' ms',d.gpu.replace(/^ANGLE \([^,]+, /,'').split(' (0x')[0]];
+  }catch{}
+  const row=document.querySelector('tbody').insertRow();
+  for(const c of cells)row.insertCell().textContent=c;
+}
+</script></body></html>

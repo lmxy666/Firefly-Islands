@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<base href="/firefly/">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="在四季交替的浮岛上建造家园，漫游人类、矮人、精灵、仙族和永夜族的城邦。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FeralUI">
+<meta property="og:url" content="https://feralui.dev/firefly">
+<meta property="og:title" content="萤火群岛">
+<meta property="og:description" content="栽树种花，营造楼阁庭院，漫游五族群岛与云海。">
+<meta property="og:image" content="https://feralui.dev/firefly/card-8843448d.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="暮色中的浮岛、木屋、奶牛、池塘与萤火虫。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="萤火群岛">
+<meta name="twitter:description" content="栽树种花，营造楼阁庭院，漫游五族群岛与云海。">
+<meta name="twitter:image" content="https://feralui.dev/firefly/card-8843448d.jpg">
+<meta name="twitter:image:alt" content="暮色中的浮岛、木屋、奶牛、池塘与萤火虫。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>萤火群岛</title>
+<script type="importmap">
+{
+  "imports": {
+    "./airship-helm.js":"./airship-helm.js?v=skyplots1",
+    "./airports.js":"./airports.js?v=skyplots1",
+    "./forge-ui.js":"./forge-ui.js?v=flight1",
+    "./picture-options.js":"./picture-options.js?v=sky2",
+    "./picture-panel.js":"./picture-panel.js?v=display1",
+    "./plant-clearance.js":"./plant-clearance.js?v=flight1",
+    "./architecture.js":"./architecture.js?v=skyplots1",
+    "./bridges.js":"./bridges.js?v=skyplots1",
+    "./brook-scenery.js":"./brook-scenery.js?v=town2",
+    "./gallery.js":"./gallery.js?v=neighborhood1",
+    "./willowbrook.js":"./willowbrook.js?v=town2",
+    "./workshop.js":"./workshop.js?v=craft3",
+    "./window-light.js":"./window-light.js?v=skyplots1",
+    "./walk-openings.js":"./walk-openings.js?v=craft2",
+    "three":"./vendor/firefly-three.js",
+    "./island-save.js":"./island-save.js?v=guard1",
+    "./house-joins.js":"./house-joins.js?v=neighborhood1",
+    "./interiors.js":"./interiors.js?v=skyplots1",
+    "./room-layout.js":"./room-layout.js?v=skyplots1",
+    "./room-finishes.js":"./room-finishes.js?v=skyplots1",
+    "./room-links.js":"./room-links.js?v=skyplots1",
+    "./house-world.js":"./house-world.js?v=skyplots1",
+    "./house-walk.js":"./house-walk.js?v=walkjump1",
+    "./home-life.js":"./home-life.js?v=skyplots1",
+    "./room-model.js":"./room-model.js?v=skyplots1",
+    "./assets/chunk-42KUTVXZ.js":"./assets/chunk-42KUTVXZ.js?v=perf2",
+    "./house-finishes.js":"./house-finishes.js?v=skyplots1",
+    "./parts-toolbar.js":"./parts-toolbar.js?v=neighborhood1",
+    "./facade-parts.js":"./facade-parts.js?v=neighborhood1",
+    "./willow-landmarks.js":"./willow-landmarks.js?v=skyplots1",
+    "./willow.js":"./willow.js?v=skyplots1",
+    "./house-builder.js":"./house-builder.js?v=neighborhood1",
+    "./walk-view.js":"./walk-view.js?v=bard1",
+    "./ember-actions.js":"./ember-actions.js?v=skyplots1",
+    "./ember-models.js":"./ember-models.js?v=grip2",
+    "./ember-hands.js":"./ember-hands.js?v=grip2",
+    "./resident-square.js":"./resident-square.js?v=whisper2",
+    "./resident-memory.js":"./resident-memory.js?v=neighbors1",
+    "./villagers.js":"./villagers.js?v=neighbors1",
+    "./villager-model.js":"./villager-model.js?v=whisper2",
+    "./resident-orders.js":"./resident-orders.js?v=neighbors1",
+    "./soil-blocks.js":"./soil-blocks.js?v=skyplots1",
+    "./runoff.js":"./runoff.js?v=craft2",
+    "./pine-boughs.js":"./pine-boughs.js?v=clarity8",
+    "./house-windows.js":"./house-windows.js?v=skyplots1",
+    "./house-storeys.js":"./house-storeys.js?v=guard1",
+    "./climate.js":"./climate.js?v=skyplots1",
+    "./seasons.js":"./seasons.js?v=year2",
+    "./season-life.js":"./season-life.js?v=neighborhood1",
+    "./sky-flocks.js":"./sky-flocks.js?v=sky2",
+    "./cloud-volume.js":"./cloud-volume.js?v=banks1",
+    "./frame-resolve.js":"./frame-resolve.js?v=skylight3",
+    "./island-lighting.js":"./island-lighting.js?v=meadow1",
+    "./render-quality.js":"./render-quality.js?v=skyplots1",
+    "./cellar-rock.js":"./cellar-rock.js?v=skyplots1",
+    "./home-routes.js":"./home-routes.js?v=skyplots1",
+    "./house-cache.js":"./house-cache.js?v=skyplots1",
+    "./house-palette.js":"./house-palette.js?v=skyplots1",
+    "./pasture-survey.js":"./pasture-survey.js?v=skyplots1",
+    "./room-use.js":"./room-use.js?v=skyplots1",
+    "./scenery-mesh.js":"./scenery-mesh.js?v=skyplots1",
+    "./selene-ground.js":"./selene-ground.js?v=skyplots1",
+    "./terrain-seams.js":"./terrain-seams.js?v=skyplots1",
+    "./walker-space.js":"./walker-space.js?v=skyplots1",
+    "./wall-relief.js":"./wall-relief.js?v=skyplots1",
+    "./world-atlas.js":"./world-atlas.js?v=skyplots1",
+    "./yun-cranes.js":"./yun-cranes.js?v=skyplots1",
+    "./yun-flight.js":"./yun-flight.js?v=skyplots1",
+    "./yun-grounds.js":"./yun-grounds.js?v=skyplots1",
+    "./yun-guide.js":"./yun-guide.js?v=skyplots1",
+    "./yun-lamplight.js":"./yun-lamplight.js?v=skyplots1",
+    "./yun-map.js":"./yun-map.js?v=skyplots1",
+    "./yun-orchard.js":"./yun-orchard.js?v=skyplots1",
+    "./yun-precipice.js":"./yun-precipice.js?v=skyplots1",
+    "./yun-scene.js":"./yun-scene.js?v=skyplots1",
+    "./yun-summits.js":"./yun-summits.js?v=skyplots1",
+    "./yun-timber.js":"./yun-timber.js?v=skyplots1",
+    "./yun-topography.js":"./yun-topography.js?v=skyplots1",
+    "./yun-walkways.js":"./yun-walkways.js?v=skyplots1",
+    "./yun.js":"./yun.js?v=skyplots1",
+    "./assets/cowhome-DOUT3AFR.js":"./assets/cowhome-DOUT3AFR.js?v=skyplots1",
+    "./assets/chunk-UOT6DXWM.js":"./assets/chunk-UOT6DXWM.js?v=skyplots1",
+    "./sky-parcels.js":"./sky-parcels.js?v=neighborhood1",
+    "./sky-stone.js":"./sky-stone.js?v=neighborhood1",
+    "./night-passages.js":"./night-passages.js?v=skyplots1",
+    "./sky-islands.js":"./sky-islands.js?v=skyplots1",
+    "./sky-brush.js":"./sky-brush.js?v=neighborhood1",
+    "./sky-workshop.js":"./sky-workshop.js?v=skyplots1",
+    "./soil-elevation.js":"./soil-elevation.js?v=skyplots1",
+    "./yun-water.js":"./yun-water.js?v=skyplots1",
+    "./night-liturgy.js":"./night-liturgy.js?v=skyplots1",
+    "./night-sites.js":"./night-sites.js?v=skyplots1",
+    "./night-cliffs.js":"./night-cliffs.js?v=skyplots1"
+  }
+}
+</script>
+<script type="module" src="pond-reflections.js?v=meadow1"></script>
+<meta name="theme-color" content="#262a48">
+<link rel="icon" type="image/svg+xml" href="ui/home.svg">
+<link rel="preload" href="fonts/Shantell-Sans-Informal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="island-save.css?v=guard2">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="picture.css">
+<link rel="stylesheet" href="house-palette.css">
+<link rel="stylesheet" href="parts-toolbar.css?v=craft2">
+<link rel="stylesheet" href="climate.css?v=year1">
+<link rel="stylesheet" href="resident-orders.css?v=bard1">
+<link rel="stylesheet" href="walk-view.css?v=ember1">
+<link rel="stylesheet" href="interiors.css?v=walkjump1">
+<link rel="stylesheet" href="loading.css">
+<link rel="stylesheet" href="dwarf.css">
+<link rel="stylesheet" href="elven.css?v=selene1">
+<link rel="stylesheet" href="selene.css?v=1">
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="storybook.css">
+<link rel="stylesheet" href="sky-workshop.css?v=skyplots1">
+<link rel="stylesheet" href="resident-book.css?v=whisper1">
+<link rel="stylesheet" href="yun.css?v=skyplots1">
+<link rel="stylesheet" href="night.css">
+<link rel="modulepreload" href="assets/loading-422QQI5X.js">
+<link rel="modulepreload" href="assets/chunk-UOT6DXWM.js?v=skyplots1">
+<link rel="modulepreload" href="assets/chunk-AAZABAPM.js">
+<link rel="modulepreload" id="island-entry" href="assets/main-P6PKGJ5V.js?v=bard1">
+<link rel="modulepreload" href="assets/chunk-42KUTVXZ.js?v=perf2">
+<link rel="modulepreload" href="assets/chunk-LTGDNFQO.js">
+<link rel="modulepreload" href="assets/chunk-37LJCBBD.js">
+<link rel="modulepreload" href="assets/chunk-B5HM6XVK.js">
+<link rel="modulepreload" href="assets/chunk-EPSTYU32.js">
+<link rel="modulepreload" href="assets/cowhome-DOUT3AFR.js?v=skyplots1">
+<script>try { if (JSON.parse(localStorage.getItem("cottage-island-cow") || "{}").free) for (const href of ["assets/cow-LSV7YPIM.js","assets/chunk-UDCIPVSL.js","assets/chunk-TR6AVHR2.js","assets/cowbond-5TLOS664.js","assets/cowtalk-RASMKOQX.js","assets/cowyard-TOAMH25M.js"]) document.head.append(Object.assign(document.createElement("link"), { rel: "modulepreload", href })); } catch {}</script>
+</head>
+<body>
+<div id="stage"></div>
+<details id="climate" hidden>
+  <summary aria-label="打开时间、四季与天气"><span id="season-badge">春</span><span class="sky-icon" aria-hidden="true">☀</span><time>08:00</time></summary>
+  <section aria-label="时间与天气">
+    <div class="climate-head"><strong>时间与天气</strong><span id="climate-status"></span></div>
+    <label class="climate-line" for="climate-hour">岛上时间 <output id="climate-readout" for="climate-hour"></output></label>
+    <input id="climate-hour" type="range" min="0" max="1439" step="1" aria-label="岛上时间">
+    <div class="climate-line"><span id="climate-speed-label">时间流速</span><button type="button" id="climate-play">暂停</button></div>
+    <div id="climate-speed" class="climate-options" role="group" aria-labelledby="climate-speed-label">
+      <button data-speed="1">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button><button data-speed="60">60×</button>
+    </div>
+    <div class="climate-line season-head"><strong>四季</strong><span id="season-info"></span></div>
+    <div class="climate-options" id="climate-season" role="group" aria-label="季节">
+      <button data-season="auto">自动</button><button data-season="spring">春</button><button data-season="summer">夏</button><button data-season="autumn">秋</button><button data-season="winter">冬</button>
+    </div>
+    <div class="climate-line" id="season-period"><span>每季天数</span><div class="season-days">
+      <button data-days="1">1 天</button><button data-days="3">3 天</button><button data-days="7">7 天</button>
+    </div></div>
+    <div class="climate-line"><span id="climate-weather-label">天气</span><span id="season-cover"></span></div>
+    <div id="climate-weather" class="climate-options" role="group" aria-labelledby="climate-weather-label">
+      <button data-weather="auto">自动</button><button data-weather="clear">晴天</button><button data-weather="cloud">多云</button><button data-weather="rain">下雨</button>
+    </div>
+  </section>
+</details>
+<nav id="dock" class="dock" aria-label="建造工具"></nav>
+<div id="corner" class="corner"></div>
+<div id="debug-panel" class="panel"></div>
+<div id="loading" class="loading">
+  <div class="steps" aria-hidden="true">
+    <span class="step now" data-step="island"><i></i><span class="bob"><b></b><img src="ui/home.svg" alt=""></span></span>
+    <span class="step" data-step="stones"><i></i><span class="bob"><b></b><img src="ui/stone.svg" alt=""></span></span>
+    <span class="step" data-step="flowers"><i></i><span class="bob"><b></b><img src="ui/flowers.svg" alt=""></span></span>
+    <span class="step" data-step="grass"><i></i><span class="bob"><b></b><img src="ui/grass.svg" alt=""></span></span>
+    <span class="step" data-step="trees"><i></i><span class="bob"><b></b><img src="ui/tree.svg" alt=""></span></span>
+    <span class="step" data-step="garden"><i></i><span class="bob"><b></b><img src="ui/undo.svg" alt=""></span></span>
+    <span class="step" data-step="cow"><i></i><span class="bob"><b></b><img src="ui/cow/pebble.svg" alt=""><img class="face" src="ui/cow/portrait.webp" alt=""></span></span>
+    <span class="step" data-step="dusk"><i></i><span class="bob"><b></b><img src="ui/dusk.svg" alt=""></span></span>
+  </div>
+  <div class="saying" aria-hidden="true">
+    <p class="line on"><span class="what">正在前往群岛</span><span class="tally"></span></p>
+    <p class="line"><span class="what"></span><span class="tally"></span></p>
+  </div>
+  <span class="heard" role="status">正在前往群岛</span>
+  <button type="button" class="again" hidden>重新载入</button>
+</div>
+<script>
+(() => {
+  const PALE = 150;
+  const root = document.getElementById("loading");
+  const world = new URLSearchParams(location.search).get('world');
+  const capital = world==='selene';
+  const grove = capital || world==='grove';
+const islandName=({willow:'柳湾',willowbrook:'暮溪镇',throne:'烬铁王座',ember:'烬炉堡',workshop:'工匠小院',nocturne:'血月古堡',yun:'云上仙境'})[world]||'我的岛屿';
+document.title=islandName+' · 萤火群岛';
+for(const label of root.querySelectorAll('.line.on .what,.heard'))label.textContent='正在前往'+islandName;
+  if(world==='nocturne'){
+    document.documentElement.classList.add('nocturne');
+    root.classList.add('moonfall','night-scroll');
+    document.title='血月古堡 · 永夜族';
+  }
+  if(world==='yun'){
+    document.documentElement.classList.add('yun');
+    root.classList.add('moonfall','yun-scroll');
+    document.title='云上仙境 · 东方仙族';
+  }
+  if(capital)root.classList.add('moonfall');
+  if(grove){
+    document.documentElement.classList.add('elf');
+    document.title=capital?'月瀑王都 · 精灵城':'星月林庭 · 精灵岛';
+    for(const label of root.querySelectorAll('.line.on .what,.heard'))label.textContent=capital?'正在前往月瀑王都':'正在前往星月林庭';
+    root.querySelector('.again').textContent='重新载入';
+  }
+  const read = (key) => {
+    try {
+      return JSON.parse(localStorage.getItem(key)) || {};
+    } catch {
+      return {};
+    }
+  };
+  const drop = (step) => root.querySelector(`[data-step="${step}"]`).remove();
+  const sky = read("cottage-island-settings").sky;
+  if (!world&&!read(grove?'cottage-island-grove-v1':'cottage-island-garden').entries?.length) drop("garden");
+  if (!read("cottage-island-cow").free) drop("cow");
+  if (sky) {
+    const [red, green, blue] = [1, 3, 5].map((at) => parseInt(sky.slice(at, at + 2), 16));
+    document.documentElement.style.setProperty("--sky", sky);
+    document.querySelector('meta[name="theme-color"]').content = sky;
+    root.classList.toggle("pale", red * 0.2126 + green * 0.7152 + blue * 0.0722 > PALE);
+  }
+  root.style.setProperty("--steps", root.querySelectorAll(".step").length);
+})();
+</script>
+<script type="module">
+import { loading } from "./assets/loading-422QQI5X.js";
+if(document.querySelector('#loading.night-scroll'))import('./night-ui.js').then(m=>m.paintNight(document.getElementById('loading'))).catch(()=>{});
+else if(document.querySelector('#loading.yun-scroll'))import('./yun-ui.js').then(m=>m.paintScroll(document.getElementById('loading'))).catch(()=>{});
+else if(document.querySelector('#loading.moonfall'))import('./selene-welcome.js').catch(()=>{});
+await loading.shown();
+import(document.getElementById("island-entry").href).catch(loading.fail);
+</script>
+
+</body>
+</html>

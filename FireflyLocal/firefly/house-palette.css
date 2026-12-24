@@ -1,0 +1,80 @@
+.slip .rows:has([aria-label="操作"]){width:min(276px,calc(100vw - 64px));grid-template-columns:38px minmax(0,1fr);column-gap:8px;row-gap:7px}
+.slip .rows:has([aria-label="操作"]) .tip{white-space:normal;line-height:1.5;font-size:13px}
+.slip .house-slip:has([aria-label="操作"] button:not(:first-child)[aria-pressed=true]) .row:is(:first-child,:has([aria-label="建筑"])){display:none}
+.slip .choice button{padding:0 5px;font-size:15px}
+body.finishing .dock .slip.open,body.finishing #world-link{visibility:hidden;pointer-events:none;opacity:0}
+#house-palette[hidden],#house-palette [hidden]{display:none}
+#house-palette{
+ position:fixed;z-index:7;top:74px;right:16px;width:292px;box-sizing:border-box;display:flex;flex-direction:column;
+ max-height:calc(100dvh - 95px - var(--dock,96px));padding:13px 14px 14px;gap:12px;
+ font:500 14px/1.35 "Microsoft YaHei",system-ui,sans-serif;color:#fff6de;
+ background:linear-gradient(155deg,#414779,#30345f 78%);border:2px solid #211e39;
+ border-radius:22px 19px 23px 18px;box-shadow:inset 0 2px #ffffff19,0 4px #211e3970,0 9px 23px #14133433;
+}
+#house-palette.left{left:16px;right:auto}
+#house-palette header{display:flex;align-items:center;gap:9px}
+#house-palette header img{width:39px;height:39px}
+#house-palette header b{font-size:17px}
+#house-palette small{display:block;color:#d5d4e7;font-size:12px}
+#house-palette button{cursor:pointer;font:inherit;color:inherit}
+#house-palette header button{margin-left:auto;font-size:12px;color:#ffe6b3;padding:7px 4px}
+#house-palette header button:hover{text-decoration:underline}
+#house-palette .samples{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#868cb5 transparent;border-block:1px solid #ffffff24;padding:10px 2px 12px}
+#house-palette h3{margin:13px 0 7px;font-size:14px;font-weight:600}
+#house-palette h3:first-child{margin-top:0}
+#house-palette h3 span{float:right;font-size:13px;font-weight:400;color:#d5d4e7}
+#house-palette [data-group]{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#house-palette [data-group] button{position:relative;display:grid;gap:3px;justify-items:stretch;text-align:center;background:#23274899;border:2px solid #22203f;border-radius:11px 10px 12px 9px;padding:3px 3px 4px;font-size:13px}
+#house-palette [data-group] button:hover{border-color:#e3d9cc}
+#house-palette [data-group] [aria-pressed=true]{color:#342941;background:#ffe4ab;border-color:#ffe4ab;font-weight:bold}
+#house-palette [data-group] [aria-pressed=true]:after{content:"✓";position:absolute;top:1px;right:1px;font:bold 12px/16px system-ui;color:#332740;background:#ffe4ab;border-radius:50%;width:16px}
+#house-palette i{height:30px;border-radius:6px 7px 5px 6px;box-shadow:inset 0 -3px #29163124,inset 0 2px #fff2;background:#ead3ac}
+#house-palette [data-group=paint]{grid-template-columns:repeat(6,1fr);gap:5px}
+#house-palette [data-group=paint] button{padding:2px;border-radius:50%}
+#house-palette [data-group=paint] i{border-radius:50%;aspect-ratio:1;height:auto}
+#house-palette [data-option=plaster] i{background:radial-gradient(ellipse at 30% 35%,#fff0c8,transparent 55%),linear-gradient(130deg,#e2b987,#f2d9b3,#ba865f)}
+#house-palette [data-option=timber] i{background:repeating-linear-gradient(90deg,#774534 0 4px,transparent 4px 24px),linear-gradient(0deg,transparent 10px,#774534 10px 13px,transparent 13px),repeating-linear-gradient(45deg,#f8e4bb 0 14px,#794437 14px 17px)}
+#house-palette [data-option=lap] i,#house-palette [data-option=board] i{background:repeating-linear-gradient(var(--grain,0deg),#7c4232 0 1px,#efb679 1px 2px,#ce8854 3px,#ab623e 7px)}
+#house-palette [data-option=board] i{--grain:90deg;filter:brightness(.82)}
+#house-palette [data-option=stone] i{--joint:#796b71;--block:#b9aba3;--pitch:24px}
+#house-palette [data-option=brick] i{--joint:#eac59e;--block:#b95842;--pitch:16px}
+#house-palette [data-option=stone] i,#house-palette [data-option=brick] i{
+ background:linear-gradient(0deg,var(--joint) 1px,transparent 1px) 0 0 / 100% 8px,
+ linear-gradient(90deg,var(--joint) 1px,transparent 1px) 0 0 / var(--pitch) 100%,
+
+ var(--block);
+}
+#house-palette [data-option=stone] i,#house-palette [data-option=brick] i{position:relative;overflow:hidden}
+#house-palette [data-option=stone] i:before,#house-palette [data-option=brick] i:before{
+ content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--joint) 1px,transparent 1px) calc(var(--pitch) / 2) 0 / var(--pitch) 100%,linear-gradient(#ffffff14,#0001),var(--block);mask:repeating-linear-gradient(0deg,transparent 0 9px,#000 9px 16px)
+}
+#house-palette [data-group=roof] i{background:radial-gradient(ellipse 7px 9px at 50% 0%,#fff4 0%,transparent 67%,#20123773 79%,transparent 82%) 0 0 / 13px 8px,var(--tile,#cd7554)}
+#house-palette [data-option=auto] i{--tile:linear-gradient(120deg,#d07a58 50%,#6582a4 51%)}
+#house-palette [data-option=slate]{--tile:#6081a4}
+#house-palette [data-option=copper]{--tile:#61ac94}
+#house-palette [data-option=plum]{--tile:#976698}
+#house-palette [data-option=cedar]{--tile:#a8784b}
+#house-palette footer{display:grid;gap:9px;grid-template-columns:1fr 1.75fr}
+#house-palette footer button{text-align:center;height:38px;border-radius:13px 11px 14px 12px;border:2px solid #211e39;background:#555c8c;box-shadow:inset 0 -3px #26163433;font-weight:600}
+#house-palette footer [data-apply]{background:#ffe2a6;color:#32243a}
+#house-palette footer button:hover{filter:brightness(1.08)}
+@media(max-width:650px){
+ #house-palette,#house-palette.left{top:auto;bottom:10px;left:50%;right:auto;transform:translateX(-50%);width:min(380px,96vw);max-height:49dvh;padding:10px 12px;gap:7px}
+ #house-palette [data-group=paint] button{width:36px;justify-self:center}
+ #house-palette i{height:23px}
+}
+@media(max-height:500px) and (min-width:651px){#house-palette{top:10px;max-height:calc(100dvh - 20px)}}
+
+/* Leave the roof swatches visible at common laptop and scaled desktop sizes.
+   Keep the list scrollable when accessibility zoom needs more space. */
+@media (min-width:651px) and (max-height:738px){
+ #house-palette{padding:9px 12px 11px;gap:7px}
+ #house-palette header img{width:34px;height:34px}
+ #house-palette .samples{padding-block:6px}
+ #house-palette h3{margin:7px 0 4px}
+ #house-palette [data-group]{gap:4px}
+ #house-palette [data-group] button{padding:2px;gap:1px}
+ #house-palette i{height:clamp(16px,calc((100dvh - 543px)*.12 + 14px),27px)}
+ #house-palette [data-group=paint] button{width:32px;justify-self:center}
+ #house-palette footer button{height:34px}
+}

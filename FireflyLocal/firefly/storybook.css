@@ -1,0 +1,111 @@
+:root{--isle-type:"Shantell Sans","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;--isle-ink:#272038;--isle-paper:#fff2ce;}
+:is(button,a,summary,select,input):focus-visible{outline:3px solid #ffdb8c;outline-offset:3px}
+
+/* All tools use the original brush's outline, raised paint and ink. Active
+   tabs are tinted per island. Keep the round paint swatches and preview art. */
+html {
+  --isle-tint:#ffdfa1;
+  --isle-paper:#fff1d6;
+  --isle-ink:#211b37;
+  --isle-pale:#dfddf3;
+  --isle-fill:#515789;
+  --isle-shadow:inset 0 2px 0 #ffffff19,inset 0 -3px 0 #20152b31;
+  --isle-lift:var(--isle-shadow),0 2px 0 #17112670;
+  --isle-stroke:13px 16px 12px 15px / 16px 12px 16px 11px;
+  --isle-frame:url(ui/slip.svg) 28 fill / 26px stretch;
+}
+html.dwarf{--isle-tint:#ffc182}
+html.elf{--isle-tint:#b7e7cf}
+html.yun{--isle-tint:#9de0d6}
+html body :is(.panel,.slip,#house-palette,#room-editor,#island-walk,#resident-talk,#climate,#world-link,.cow-hint,#island-save-warning){
+  font-family:var(--isle-type);--muted:var(--isle-pale)
+}
+html body :is(.panel,.slip,#climate,#room-editor,#world-link,#island-walk,#house-palette,#resident-talk) :is(button,input,select){font-family:inherit}
+/* Keep the target still between pointerdown and pointerup even when
+   a shader compilation delays the first animation frame. */
+.dock .slip{transform:none;transition:opacity .1s,visibility 0s .1s;pointer-events:none}
+.dock .slip.open{transition:opacity .13s ease-out;pointer-events:auto}
+.dock .slip::after{transform:translateY(4px);transition:transform .14s ease-out}
+.dock .slip.open::after{transform:none}
+html body .slip:after,html body .panel:after{
+  background:transparent;border:0;border-image:var(--isle-frame);box-shadow:none;border-radius:0
+}
+html body .tag:after{background:transparent;border:0;border-image:url(ui/tag.svg) 14 18 fill / 14px 18px stretch;box-shadow:none}
+html body .slip :is(.parts,.part-scale,.choice,.chips){background-color:transparent;border-color:transparent}
+html body .slip :is(.choice,.chips) button{
+  border:0;background:transparent;box-shadow:none;color:var(--isle-pale);
+  transition:color .13s,translate .13s,filter .13s;line-height:1.35
+}
+html body .slip .chips button{border-image:url(ui/groove.svg) 14 20 fill / 14px 20px stretch}
+html body :is(.slip,.panel) :is(.choice:not(.picture-modes *),.chips) button[aria-pressed=true]{
+  color:var(--isle-ink);background:transparent;box-shadow:none;
+  border-image:url(ui/pick.svg) 14 18 fill / 13px 16px stretch;font-weight:700
+}
+html body .slip :is(.choice,.chips) button:not([aria-pressed=true]):hover{color:white;translate:0 -1px}
+html body .slip :is(.tips,.note,.part-hint){color:var(--isle-pale)}
+html body :is(#climate section,#world-link.voyage-dock .chart,#house-palette,
+ #room-editor header>div,#room-editor .room-tools,#room-editor .room-list,#room-editor output,
+ #island-walk .ember-panel,#resident-talk,#island-save-warning){
+  background:none;border:2px solid transparent;border-image:var(--isle-frame);
+  border-radius:22px 19px 23px 17px;box-shadow:0 5px 0 #241c3536,0 10px 23px #1f183232;
+  color:var(--isle-paper);backdrop-filter:none;scrollbar-width:thin;scrollbar-color:#9298c5 transparent
+}
+html body :is(#climate summary,#island-walk .walk-id,#island-walk .walk-back,#island-walk .walk-keys,
+ #island-walk .walk-use,#island-walk .helm-board,#island-walk .helm-dial,#island-walk .helm-controls){
+  color:var(--isle-paper);border:2px solid var(--isle-ink);border-radius:var(--isle-stroke);background:#37396b;
+  box-shadow:var(--isle-lift);backdrop-filter:none
+}
+html body #climate summary {
+  border-radius:21px 19px 22px 16px / 18px 23px 17px 22px;
+  min-height:37px;box-sizing:border-box;padding:3px 12px 5px 6px;gap:7px;transition:translate .17s
+}
+#climate summary:hover {translate:0 -2px}
+#climate summary time{font-size:16px;font-weight:650;color:#ffe3ae}
+#climate #season-badge{margin:0;box-shadow:0 2px 0 #15112e40;border:1.6px solid var(--isle-ink);border-radius:48% 44% 53% 47%}
+#climate summary .sky-icon{display:grid;place-items:center;width:26px;min-width:26px;height:26px}
+#climate summary svg,#climate-weather svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+#climate #climate-weather button{display:grid;place-items:center;gap:1px;padding:4px 0 7px}
+#climate #climate-weather svg{width:26px;height:26px}
+#climate #climate-play{padding:3px 8px 5px;min-height:28px}
+#climate #climate-status{color:var(--isle-pale)}
+#climate .climate-head strong{color:var(--isle-paper);font-weight:700}
+#climate #season-info,#climate #season-cover{font-size:13px}
+html body :is(.slip .part-options :is(.parts,.part-scale),#climate section,#house-palette footer,
+ #room-editor .room-tools,#room-editor .room-view,#room-editor .room-links,
+ #resident-talk,#island-walk .ember-panel) button,
+html body #room-editor .room-list button,
+html body .panel .picture-modes .choice button{
+  color:var(--isle-paper);background:var(--isle-fill);border:1.7px solid var(--isle-ink);
+  border-radius:var(--isle-stroke);box-shadow:var(--isle-shadow);
+  transition:filter .14s,translate .14s;cursor:pointer
+}
+html body :is(.part-options,#climate section,#room-editor .room-list,.panel .picture-modes) button:nth-of-type(even){border-radius:15px 11px 14px 12px / 13px 14px 12px 16px}
+html body :is(.slip .part-options :is(.parts,.part-scale),#climate section,
+ #room-editor .room-list,#room-editor .room-view,#room-editor .room-tools,#island-walk .ember-panel,
+ .panel .picture-modes .choice) button[aria-pressed=true],
+html body #room-editor button:is([data-a=save],[data-a=sample]),html body #house-palette [data-apply]{
+  background:var(--isle-tint);border:1.7px solid var(--isle-ink);color:var(--isle-ink);
+  box-shadow:inset 0 2px #ffffff5e,inset 0 -3px #5b362638;font-weight:700
+}
+html body .slip .part-options .parts button[data-kind=remove][aria-pressed=true]{background:#ffb1a4}
+html body #climate :is(#climate-season,.season-days) button[aria-pressed=true]{background:var(--leaf)}
+html body :is(.slip .part-options,#climate section,#house-palette footer,#room-editor,.panel .picture-modes,#resident-talk) button:hover:enabled{filter:brightness(1.12);translate:0 -1px}
+html body :is(.slip .part-options,#climate section,#house-palette footer,#room-editor,.panel .picture-modes) button:active:enabled{translate:0 1px}
+html body .slip .part-options .part-tabs button{padding-inline:0;font-size:13px}
+html body #room-editor .room-list button{max-width:100%}
+#debug-panel .picture-fps{font-family:var(--isle-type);font-size:13px}
+#debug-panel .picture-section{color:var(--isle-tint)}
+#debug-panel .picture-body select,#debug-panel .picture-reset{border-radius:var(--isle-stroke)}
+#debug-panel .picture-body select{border:1.7px solid var(--isle-ink);background-color:var(--isle-fill);color:var(--isle-paper)}
+#debug-panel .picture-panel .picture-info{font-size:13px}
+#debug-panel .scroll{overscroll-behavior:contain}
+@media(max-width:420px){
+  #climate summary time{font-size:14px}
+  html body #climate summary{min-height:34px;padding:1px 9px 4px 4px;gap:4px}
+  html body #world-link.voyage-dock{max-width:96vw;gap:4px;flex-wrap:wrap}
+  html body #world-link.voyage-dock :is(button,details>summary){padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dock .slip,.dock .slip::after{transition:none}
+  :is(.slip,.panel,#climate,#room-editor,#resident-talk,#island-walk) button{transition:none!important}
+}

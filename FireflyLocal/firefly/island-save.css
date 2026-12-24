@@ -1,0 +1,6 @@
+#island-save-warning{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:10000;width:max-content;max-width:calc(100vw - 48px);padding:12px 15px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:#3b3048;color:#fff1cf;border:2px solid #e7a873;box-shadow:0 5px 15px #21183740;border-radius:18px;font:14px/1.5 "Microsoft YaHei",sans-serif}
+#island-save-warning button{background:#ffe3aa;color:#312942;padding:5px 10px;border-radius:10px;cursor:pointer}
+#island-save-warning button[hidden],#island-recovery button[hidden]{display:none}
+#island-recovery{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1em;background:#19142755;color:#fff1cf;font:600 16px/1.5 "Microsoft YaHei",sans-serif}
+#island-recovery span,#island-recovery button{padding:10px 20px;border:2px solid #efc494;border-radius:24px 19px 26px 18px;background:#3a2f49;box-shadow:0 4px #20192e66}
+#island-recovery button{background:#ffe3aa;color:#312942;cursor:pointer}

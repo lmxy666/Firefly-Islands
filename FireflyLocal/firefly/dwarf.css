@@ -1,0 +1,84 @@
+/* Keep the original dock geometry and animations including the compact tray. */
+html.dwarf .slip,html.dwarf .tag {
+  --muted:#afc6ce;
+  color:#ffe8bd;
+}
+html.dwarf .slip:after,html.dwarf .tag:after {
+  border-image:none;
+  border:2px solid #c38b4f;
+  border-radius:18px 21px 16px 20px;
+  background:linear-gradient(155deg,#314857,#1e2b38 75%);
+  box-shadow:inset 0 0 0 2px #15212e,0 2px 0 #141d27;
+}
+html.dwarf .slip :is(.choice,.chips,.parts,.part-scale) {background-color:#172430;border-color:#101b25}
+html.dwarf .slip :is(.choice,.chips,.parts,.part-scale) button {color:#b6cdd3}
+html.dwarf .slip :is(.choice,.chips,.parts,.part-scale) button[aria-pressed=true] {
+  background:#f6ca84;color:#23212b;box-shadow:inset 0 -2px #c58a59;
+}
+html.dwarf .slip input[type=range]{accent-color:#ede2ab}
+html.dwarf #world-link,html.dwarf #climate summary,html.dwarf #house-palette{
+  background:#223240f5;border-color:#c68c52;color:#ffda9e;
+}
+html.dwarf #world-link a:hover{color:#78f3eb}
+html.dwarf .pebble.on .art {filter:drop-shadow(0 0 5px #ffe69c)}
+html.dwarf #dock .slip .tip {max-width:min(320px, calc(100vw - 72px));white-space:normal}
+html.dwarf #dock .chips{background:transparent;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:4px}
+html.dwarf #dock .chips:has(button:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+html.dwarf #dock .chips button{
+  border-image:none;white-space:nowrap;padding:0 3px;font-size:13px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid #607783;background-color:#1b2a37;
+}
+html.dwarf #dock .chips button[aria-pressed=true]{background:#f6ca84;border-color:#f8d999;color:#21212b}
+html.dwarf #dock .chips button:hover:not([aria-pressed=true]){color:#fff4cd;border-color:#d6a457}
+html.dwarf #dock .rows:has(.chips){column-gap:8px}
+html.dwarf #dock .rows:has(.chips[aria-label="矿脉"]){grid-template-columns:auto minmax(184px,1fr)}
+html.dwarf #dock .chips[aria-label="防线"]{grid-template-columns:repeat(2, minmax(68px,1fr))}
+html.dwarf #dock .chips[aria-label="矿脉"] button:before{
+ content:"";display:inline-block;width:7px;height:9px;transform:skew(-8deg) rotate(38deg);
+ background:#51ddec;border:1px solid #295579;margin-right:5px;
+}
+html.dwarf #dock .chips button[aria-label="紫晶"]:before{background:#b07bfd}
+html.dwarf #dock .chips button[aria-label="琥珀"]:before{background:#ff9838}
+
+html.dwarf #dock .rock-tray{
+  display:grid;grid-column:1 / -1;grid-template-columns:repeat(3,1fr);gap:5px;width:min(276px,calc(100vw - 82px));
+}
+html.dwarf #dock .rock-tray button{
+  font:inherit;text-align:center;font-size:14px;line-height:1.3;color:#d5e3ea;border:1px solid #55697b;
+  border-radius:9px;background:linear-gradient(#384e60,#233344);padding:5px 2px;cursor:pointer
+}
+html.dwarf #dock .rock-tray svg{display:block;height:34px;margin:auto}
+html.dwarf #dock .rock-tray button:hover{border-color:#ffdb92}
+html.dwarf #dock .rock-tray button[aria-pressed=true]{color:#182332;background:#f5c87b;border-color:#ffebb0}
+/* Forged parts keep the construction tray's original controls and order. */
+html.dwarf .house-slip .part-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+html.dwarf .house-slip .part-tabs button{font-size:12px;padding:5px 0}
+html.dwarf .house-slip .parts button,html.dwarf .house-slip .part-scale button{
+  border:1px solid #526572;border-radius:6px;background:linear-gradient(#375161,#243646);
+  box-shadow:inset 0 -2px #131f28;text-wrap:nowrap;letter-spacing:0;padding-inline:0
+}
+html.dwarf .house-slip .parts:not(.part-tabs) button{font-size:12px}
+html.dwarf .house-slip .parts button:hover,html.dwarf .house-slip .part-scale button:hover{border-color:#f6ca84}
+html.dwarf .house-slip .parts:has([data-kind=wheel]:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+html.dwarf .house-slip .parts svg{stroke:#172331;stroke-width:1.55}
+html.dwarf .house-slip .parts button:not([aria-pressed=true]) svg{filter:drop-shadow(0 1px 1px #0a161e)}
+html.dwarf #house-palette{background:linear-gradient(145deg,#324958,#172834);border-radius:15px;box-shadow:inset 0 0 0 3px #15222e,0 8px 24px #11172566}
+html.dwarf #house-palette [data-group] button,html.dwarf #house-palette footer button{border-color:#4b626e;background:#192833;color:#d9e7eb;border-radius:7px}
+html.dwarf #house-palette [data-group] button:hover{border-color:#f4cb92}
+html.dwarf #house-palette [data-group] [aria-pressed=true],html.dwarf #house-palette footer [data-apply]{color:#282737;background:#f7c881;border-color:#ffdfac}
+html.dwarf #house-palette [data-group] [aria-pressed=true]:after{background:#ffdfa2}
+html.dwarf #house-palette [data-group] i{border-radius:4px;filter:none}
+html.dwarf #house-palette [data-group] i:before{display:none}
+html.dwarf #house-palette [data-group=paint] i{clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);background-image:linear-gradient(145deg,#fff4,transparent 46%,#10162666)}
+html.dwarf #house-palette [data-forge=wall0] i{background:radial-gradient(circle at 4px 11px,#ffd484 1px,transparent 1.7px) 0 0/14px 15px,repeating-linear-gradient(90deg,transparent 0 26px,#203441 26px 28px),repeating-linear-gradient(#bf8948 0 2px,#5a798c 2px,#344a60 13px,#1b2a37 13px 15px)}
+html.dwarf #house-palette [data-forge=wall1] i{background:linear-gradient(90deg,#273242 2px,transparent 2px) 0 0/26px 100%,repeating-linear-gradient(#252837 0 1px,#84909c 2px,#555565 9px,#343540 10px)}
+html.dwarf #house-palette [data-forge=wall2] i{background:radial-gradient(circle at 14px 5px,#ffd892 1px,transparent 2px) 0 0/19px 15px,repeating-linear-gradient(90deg,#f9b065 0 2px,transparent 2px 19px),repeating-linear-gradient(#74402c,#c3724b 13px,#fdc171 14px 15px)}
+html.dwarf #house-palette [data-forge=wall3] i{background:linear-gradient(transparent 12%,#de9848 12% 22%,transparent 22% 77%,#ffbf65 77% 86%,transparent 86%),repeating-linear-gradient(90deg,#152032,#47627a 4px 14px,#fac06b 14px 16px,#1f3140 16px 19px)}
+html.dwarf #house-palette [data-forge=wall4] i{background:radial-gradient(circle at 13px 5px,#ffc870 1px,transparent 1.6px) 0 0/25px 10px,repeating-linear-gradient(#19474e,#379292 7px,#e1a865 8px,#1c343c 10px)}
+html.dwarf #house-palette [data-forge=wall5] i{background:linear-gradient(45deg,transparent 43%,#e8ac61 44% 49%,transparent 50%),linear-gradient(-45deg,transparent 43%,#e8ac61 44% 49%,transparent 50%),radial-gradient(circle,#57efe8 8%,#34324d 16%);background-size:22px 22px;background-position:center}
+html.dwarf #house-palette [data-group=roof] i{background:linear-gradient(0deg,#12172655,transparent 50%,#fffa),repeating-linear-gradient(115deg,#253040 0 1px,#f1b661 1px 3px,var(--cap) 3px 16px)}
+[data-forge=roof0]{--cap:#207775}[data-forge=roof1]{--cap:#506681}[data-forge=roof2]{--cap:#c95726}
+[data-forge=roof3]{--cap:#814e9a}[data-forge=roof4]{--cap:#dc9137}[data-forge=roof5]{--cap:#302941}
+@media(max-width:355px){html.dwarf .house-slip .part-tabs button{font-size:11px}}
+

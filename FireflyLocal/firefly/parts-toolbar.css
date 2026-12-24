@@ -1,0 +1,22 @@
+.house-slip .part-options{display:none;grid-column:1/-1;gap:9px}
+.house-slip:has([aria-label="操作"] button:nth-child(5)[aria-pressed=true]) .part-options{display:grid}
+.slip .house-slip [aria-label="操作"] button{padding:0 3px;min-width:0;font-size:14px}
+.part-options .parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.part-options button{color:#fff4d8;text-align:center;border:2px solid #211e39;background:#484e7b;border-radius:12px 11px 13px 11px;box-shadow:inset 0 -3px #201c412f;font:500 13px/1.4 "Microsoft YaHei",sans-serif}
+.part-options .parts.part-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.part-tabs button{padding:4px 0}
+.part-options .parts:has([data-kind=autoHall]:not([hidden])){grid-template-columns:repeat(4,minmax(0,1fr))}
+.parts button[hidden]{display:none}
+.parts button:not(:has(svg)){line-height:1.3;padding:6px 3px}
+.parts:not(.part-tabs) button:not(:has(svg)){font-size:14px;background:#425d67}
+.parts:not(.part-tabs) button[aria-pressed=true]:not(:has(svg)){background:#ffe2a6}
+.parts:not(.part-tabs) button[data-kind=spire],.parts:not(.part-tabs) button[data-kind=garden]{text-wrap:balance;letter-spacing:1px;padding-inline:7px}
+.part-options svg{display:block;width:34px;height:34px;margin:0 auto 2px}
+.parts button{padding:5px 0 6px}
+.part-options button:hover:enabled{border-color:#e3d3ba}
+.part-options [aria-pressed=true]{background:#ffe2a6;color:#362541;font-weight:650}
+.part-options .parts button[data-kind=remove][aria-pressed=true]{background:#f4aea1}
+.part-scale{display:grid;grid-template-columns:42px repeat(3,1fr);gap:5px;align-items:center}
+.part-scale button{height:29px}
+.part-scale:has(:disabled){opacity:.45}
+@media(max-height:540px){.part-options svg{width:24px;height:24px}.slip .house-slip:has(.part-scale) .tip{font-size:12px}}

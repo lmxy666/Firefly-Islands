@@ -1,0 +1,39 @@
+/* The hand-painted travel notebook, with silk, celadon and gilt trim. */
+#island-walk .sword-call,#island-walk .sword-pad button,
+#island-walk :is(.sword-keys,.sword-note){
+  position:absolute;display:flex;align-items:center;justify-content:center;gap:7px;
+  font:650 14px/1.5 "Shantell Sans","Microsoft YaHei",sans-serif;
+  color:#fff0d1;background:#234649eb;border:2px solid #281b32;
+  border-radius:22px 19px 24px 20px / 24px 25px 19px 21px;
+  box-shadow:inset 0 0 0 2px #f5cc815c,0 3px 0 #23172c80,0 5px 16px #18263838;
+  padding:6px 14px;
+}
+#island-walk .sword-call{left:var(--pad);top:calc(var(--pad) + 54px);color:#3b2634;background:#ffda91}
+#island-walk .sword-call kbd{color:#59313a;background:#803f2e21}
+#island-walk .sword-call:is(:hover,:focus-visible){background:#ffe9b5;transform:rotate(-1deg)}
+#island-walk.on-sword .sword-call{background:#88d9c2}
+#island-walk .sword-note{bottom:clamp(84px,15vh,142px);left:50%;transform:translateX(-50%);min-width:min(15em,92vw);text-align:center;pointer-events:none}
+#island-walk :is(.sword-call,.sword-note)[hidden],#island-walk:not(.on-sword) .sword-keys,
+#island-walk.on-sword :is(.walk-keys,.walk-dot,.walk-jump,.walk-touch,.ember-panel),
+#island-walk .sword-pad,#island-walk.at-helm .sword-call{display:none}
+#island-walk.on-sword .sword-keys{
+  left:50%;transform:translateX(-50%);bottom:var(--pad);flex-wrap:wrap;gap:9px 18px;
+  width:max-content;max-width:94vw;padding:10px 18px;font-size:13px;pointer-events:none;
+}
+#island-walk.on-sword.sword-view{cursor:none}
+#island-walk.on-sword.sword-view>*{visibility:hidden}
+@media(pointer:coarse),(max-width:740px){
+  #island-walk.on-sword .sword-pad{position:absolute;display:flex;bottom:32px;right:32px;gap:12px;flex-direction:column}
+  #island-walk .sword-pad button{position:relative;min-width:66px;min-height:57px;touch-action:none}
+  #island-walk.on-sword .sword-keys{display:none}
+  #island-walk .sword-note{bottom:170px}
+  #island-walk .sword-call{padding:4px 10px}
+  #island-walk .walk-id{max-width:calc(100vw - 145px)}
+}
+
+html.yun .royal-guide{--gilt:#fae2aa}
+html.yun .royal-guide .atlas{aspect-ratio:740/645}
+html.yun .royal-guide .chart{background:linear-gradient(144deg,#345d5bfa,#1a3a43fc 73%,#254349);border:2px solid #282032;box-shadow:inset 0 0 0 2px #daaa72b3,0 4px #28213955}
+html.yun .royal-guide .chart .atlas button{color:#fff3d3;border-color:#ffd8ab;border-radius:17px 13px 16px 11px / 14px 18px 13px 20px}
+html.yun .royal-guide .chart .atlas button:is([aria-pressed=true],:hover,:focus-visible){color:#382133;background:#ffd388}
+html.yun .royal-guide .chart footer{color:#eae3c8;letter-spacing:0}

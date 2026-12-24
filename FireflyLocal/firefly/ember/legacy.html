@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>烬炉堡 · 矮人岛</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../island-save.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" tabindex="0" aria-label="烬炉堡三维建造场景"></canvas>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="crest" viewBox="0 0 48 48"><path fill="#13383e" d="M4 12 24 2l20 10v18L24 46 4 30Z"/><path d="M4 12 24 2l20 10v18L24 46 4 30ZM8 19l9-7 7 5 7-5 9 7M8 25l8-6 8 5 8-5 8 6-8 8-8-5-8 5z"/><path fill="#faaf45" d="m24 33 4 3-4 4-4-4Z"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ffc368"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M10 3A9.2 9.2 0 1 0 21 15 9 9 0 0 1 10 3Z" fill="#bde1ff"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10h10c9 0 9 10 0 10h-2"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5m3-1 6-6 6 6-6 3z"/></symbol>
+<symbol id="pick" viewBox="0 0 24 24"><path d="m8 4 13 13M4 9q6-7 15-5L6 17l-3 4h4L20 8"/></symbol>
+</defs></svg>
+<header>
+<div class="drop">
+<button id="title" aria-expanded="false"><svg><use href="#crest"/></svg><span>烬炉堡<small>矮人岛</small></span><i></i></button>
+<nav hidden id="menu"><button data-to="all">全岛鸟瞰</button><button data-to="keep">霜脊王城</button><button data-to="village">铜瓦村</button><button data-to="forge">深火熔炉</button><button data-to="shelf">西坡建造地</button><hr><a href="../?world=willowbrook">人类岛 · 暮溪镇</a><a href="../">返回我的小岛</a></nav>
+</div>
+<div id="actions"><button id="time" title="切换昼夜"><svg><use href="#sun"/></svg><span>白昼</span></button>
+<button id="walk"><svg><use href="#eye"/></svg><span>漫游</span></button>
+<button id="help" aria-label="操作说明">?</button></div>
+</header>
+<div id="cross" hidden>◇</div>
+<div id="pad" hidden>
+<button data-key="KeyW" aria-label="向前">↑</button><button data-key="KeyA" aria-label="向左">←</button>
+<button data-key="KeyS" aria-label="向后">↓</button><button data-key="KeyD" aria-label="向右">→</button>
+<button data-key="Space">跳</button>
+</div>
+<footer>
+<div id="tip" hidden></div>
+<div id="adjust" hidden>
+<button id="turn" title="R">旋转</button><button id="size">标准</button><button id="cancel">收起</button>
+</div>
+<div id="bar">
+<button id="resetView" class="side" title="全岛视角 (H)" aria-label="全岛视角"><svg><use href="#home"/></svg></button>
+<div id="tools" role="toolbar" aria-label="矮人建造栏"></div>
+<button id="undoBtn" class="side" title="撤销 (Ctrl+Z)" aria-label="撤销"><svg><use href="#undo"/></svg></button>
+</div>
+</footer>
+<dialog><h2>烬炉堡</h2><p>点击左上角徽章，快速前往王城、村庄和熔炉，或切换岛屿。</p>
+<dl><dt>看风景</dt><dd>左键旋转 · 右键平移 · 滚轮缩放</dd><dt>建造</dt><dd>西坡留有空地。选中模型后可切换大小，R 旋转，Esc 收起。绿色可放置，红色表示有遮挡。建筑会清理下方原生植被，撤销可恢复。</dd>
+<dt>漫游</dt><dd>WASD 移动，拖动看向四周，Shift 奔跑，空格跳跃。靠近城门时自动开门。</dd></dl>
+<p>在本浏览器中独立保存建造记录。</p><form method="dialog"><button>回到岛上</button></form></dialog>
+<div id="load">正在点燃烬炉堡的炉火…</div>
+<script type="module" src="main.js"></script>
+</body></html>

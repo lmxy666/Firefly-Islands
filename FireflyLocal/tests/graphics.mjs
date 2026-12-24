@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import {setRenderQuality,sceneRatio} from '../firefly/render-quality.js';
+import {cleanOptions,writeOptions} from '../firefly/picture-options.js';
+import {createFrameResolve} from '../firefly/frame-resolve.js';
+import {Y as T} from '../firefly/assets/chunk-42KUTVXZ.js';
+globalThis.window={devicePixelRatio:1};
+globalThis.innerWidth=1200;globalThis.innerHeight=800;
+const store=new Map();
+globalThis.localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+assert.deepEqual(cleanOptions({detail:135,scale:33,shafts:'x',bounce:false}),{detail:100,bounce:false});
+const state={},pipe={},light={};
+setRenderQuality('medium',state,pipe,light);
+assert.equal(sceneRatio(state),.8);
+assert(pipe.picture.motion&&pipe.picture.temporal&&pipe.picture.contact);
+writeOptions('medium',{detail:23,scale:.67,shafts:true});
+const reloaded={};
+setRenderQuality('medium',reloaded,pipe,light);
+assert.equal(sceneRatio(reloaded),.67);
+assert.equal(pipe.picture.detail,23);
+assert(pipe.picture.shafts);
+setRenderQuality('low',reloaded,pipe,light);
+assert.equal(sceneRatio(reloaded),.5);
+assert(!light.shadows&&!pipe.picture.contact&&!pipe.picture.temporal);
+setRenderQuality('high',reloaded,pipe,light);
+assert.equal(sceneRatio(reloaded),1);
+assert(pipe.picture.shafts&&pipe.picture.bounce);
+reloaded.options={motion:false,contact:true};reloaded.autoLevel=3;
+setRenderQuality('auto',reloaded,pipe,light);
+assert(!pipe.picture.temporal);
+reloaded.options={motion:false,contact:true};
+setRenderQuality('auto',reloaded,pipe,light);
+assert(pipe.picture.contact);
+reloaded.autoLevel=0;setRenderQuality('auto',reloaded,pipe,light);
+assert(!pipe.picture.motion&&pipe.picture.temporal);
+const render={domElement:{width:1200,height:800},extensions:{has:()=>true},setRenderTarget(){},render(){}};
+const resolve=createFrameResolve(T,render,{uniforms:{}});
+for(const camera of [new T.OrthographicCamera(-5,5,3,-3,.1,350),new T.PerspectiveCamera(70,1.5,.22,680)]){
+  const baseline=camera.projectionMatrix.clone();
+  const target=new T.WebGLRenderTarget(960,640);
+  const fx={temporal:true,motion:true};
+  let sx=0,sy=0;
+  for(let i=0;i<8;i++){
+    resolve.begin(camera,target,fx,false);
+    assert(!camera.projectionMatrix.equals(baseline));
+    const pt=new T.Vector3(0,0,-10).project(camera);
+    sx+=pt.x;sy+=pt.y;
+    const result=resolve.render(target,null,camera,fx,false);
+    resolve.restore(camera);
+    assert.equal(result.width,1200);
+    assert.equal(result.height,800);
+    assert(camera.projectionMatrix.equals(baseline));
+  }
+  assert(Math.abs(sx)+Math.abs(sy)<1e-8);
+  resolve.begin(camera,target,fx,true);
+  assert(camera.projectionMatrix.equals(baseline));
+  assert.equal(resolve.render(target,null,camera,{temporal:false},false).width,960);
+}
+console.log('Graphics presets, overrides, temporal sample cycle and camera restoration passed');

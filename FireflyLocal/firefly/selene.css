@@ -1,0 +1,92 @@
+#world-link a[href="?world=selene"]{color:#b5f7dd}
+#loading.moonfall{
+  --stone:min(42px,(100vw - 32px - (var(--steps,7) - 1)*8px)/var(--steps,7));
+  --letter:#f6ebd6;--quiet:#a8ded3;--spark:#ffdf9d;
+  background:radial-gradient(ellipse at 50% 38%,#235059 0%,#123340 42%,#0a1f30 86%);gap:16px
+}
+#loading.moonfall .what{font:500 15px/24px "Microsoft YaHei",sans-serif;letter-spacing:.11em}
+#loading.moonfall .moonfall-seal{width:min(83vw,645px,103vh);text-align:center;margin:0 auto 16px;pointer-events:none}
+.moonfall-seal svg{display:block;width:100%;height:auto}
+.moonfall-seal strong{
+  display:block;margin-top:12px;color:#fbe6b3;font:600 clamp(26px,5.6vh,40px)/1.35 "STKaiti","KaiTi","SimSun",serif;
+  letter-spacing:.33em;text-indent:.33em;text-shadow:0 2px 15px #d29b5544
+}
+@media (max-height:450px){
+  #loading.moonfall .moonfall-seal{width:min(65vw,72vh);margin-bottom:2px}
+  #loading.moonfall{gap:9px}
+  .moonfall-seal strong{margin-top:4px}
+}
+html.elf #world-link.royal-guide{gap:0;align-items:center;overflow:visible;padding:3px 8px;letter-spacing:.025em;flex-wrap:nowrap}
+.royal-guide button,.royal-guide summary{
+ color:inherit;cursor:pointer;background:none;border:none;white-space:nowrap;display:flex;align-items:center;justify-content:center;
+ font:inherit;line-height:1.4;letter-spacing:inherit;box-sizing:border-box;margin:0;padding:6px 8px;border-radius:14px
+}
+.royal-guide summary{list-style:none;gap:6px}
+.royal-guide summary::-webkit-details-marker{display:none}
+.royal-guide summary::after{content:'';display:block;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1.5px) rotate(45deg);margin-left:1px;transition:transform .15s ease}
+.royal-guide details[open] summary::after{transform:translateY(1.5px) rotate(225deg)}
+.royal-guide button:hover,.royal-guide summary:hover,.royal-guide details[open] summary{color:#acf4dc;background:#64c7c31a}
+.royal-guide summary svg{color:var(--gilt);margin-left:-3px}
+.royal-guide :focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+#selene-walk{color:#ffdb8e;padding:3px 12px;border-inline:1px solid #c7def344;border-radius:0}
+.royal-guide .chart,.royal-guide .worlds{
+ box-sizing:border-box;position:absolute;right:0;top:calc(100% + 9px);overflow:hidden;
+ background:linear-gradient(140deg,#244850f9,#142939fd 61%,#1c3946fb);
+ border:1px solid #d6ba78cc;box-shadow:inset 0 0 0 3px #132d3d,0 8px 32px #0b1c3238;
+ border-radius:19px;color:#f4ead4;max-height:calc(100dvh - 205px);overflow-y:auto
+}
+.royal-guide .chart{width:min(373px,100vw - 25px);padding:14px 15px 16px}
+.royal-guide header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-inline:3px}
+.royal-guide header strong{font:700 18px/1.15 'Microsoft YaHei',sans-serif;letter-spacing:.105em;color:#fff2ce}
+.royal-guide header button{border:1px solid #77afa3;padding:4px 14px;color:#a6e7cf}
+#selene-reel-start{margin-left:auto;color:#ffda94;border-color:#bb9657}
+#selene-reel-start::before{content:'';width:0;height:0;border-left:7px solid currentColor;border-block:5px solid transparent;margin-right:6px}
+body.royal-flight>:not(#stage,#selene-reel){visibility:hidden!important}
+#selene-reel:not([hidden]){position:fixed;inset:0;z-index:15;display:flex;align-items:end;justify-content:center;touch-action:none}
+.reel-strip{
+  position:relative;display:flex;gap:4px;align-items:center;
+  background:#15323fe8;margin:0 0 max(17px,env(safe-area-inset-bottom));color:#f9eecf;
+  border:1px solid #d3b276;border-radius:22px;overflow:hidden;
+  font:600 14px/1.3 "Microsoft YaHei",sans-serif;padding:4px 7px;box-shadow:0 6px 16px #17313a44;
+  transition:opacity .3s
+}
+#selene-reel.dim .reel-strip:not(:hover){opacity:0}
+.reel-place{padding:0 13px 0 12px;letter-spacing:.085em;color:#ffe6ab;border-right:1px solid #8d987b}
+.reel-strip i{position:absolute;inset:auto 0 0;height:2px;transform-origin:left;background:#89ecd3}
+.reel-strip button{cursor:pointer;display:grid;place-items:center;background:none;border:0;font:inherit;color:inherit;padding:0 10px;height:34px;border-radius:19px}
+.reel-strip .reel-prev,.reel-strip .reel-next{font-size:25px;font-family:var(--isle-type);line-height:1;width:34px;padding-bottom:4px}
+.reel-strip button:is(:hover,:focus-visible){background:#5ec9b433;color:#bbf4ee}
+.reel-strip button.reel-exit{color:#93e6d8}
+@media(max-width:375px){
+ .reel-strip{gap:0;font-size:12px}
+ .reel-place{padding-inline:8px}
+ .royal-guide header button{padding-inline:9px}
+}
+@media(prefers-reduced-motion:reduce){.reel-strip{transition:none}}
+.royal-guide footer{font-weight:400;line-height:1.5;font-size:12px;letter-spacing:.012em;margin:0 2px;text-align:center;color:#afd0cc}
+.royal-guide .atlas{position:relative;aspect-ratio:660/500;margin:7px 0 10px}
+.royal-guide .atlas svg{display:block;width:100%;height:100%}
+.royal-guide .atlas button{
+ position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.3;
+ padding:4px 7px;border:1px solid #76ac92;background:#17353de8;box-shadow:0 2px 5px #04162255
+}
+.royal-guide .atlas button:is([aria-pressed=true],:hover,:focus-visible){background:#ffdc92;color:#142c36;border-color:#ffeba3;z-index:2}
+.royal-guide .worlds{display:grid;width:176px;padding:8px}
+#world-link.royal-guide .worlds a{display:block;margin:0;padding:9px 13px;border:0;letter-spacing:.04em;border-radius:12px}
+#world-link.royal-guide .worlds a:hover{background:#a0e0dd17}
+#world-link.royal-guide .worlds a:last-child{margin-top:2px;border-radius:0;border-top:1px solid #c5d9c73f;color:#f5d898}
+@media(max-width:620px){
+ html.elf #world-link.royal-guide{max-width:calc(100vw - 23px);padding:2px 4px;font-size:12px}
+ .royal-guide summary{padding:5px 6px}
+ #selene-walk{padding-inline:8px}
+ .royal-guide .atlas button{padding:3px 5px;font-size:11px}
+}
+@media(max-width:375px){
+ .royal-guide summary svg{display:none}
+ .royal-guide .atlas button{padding:2px 4px;font-size:10px}
+ #selene-walk{padding-inline:5px}
+}
+@media(max-height:500px){
+ .royal-guide .chart,.royal-guide .worlds{max-height:calc(100dvh - 124px)}
+ .royal-guide .chart{width:min(320px,100vw - 25px)}
+}

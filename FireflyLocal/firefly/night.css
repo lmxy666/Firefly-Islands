@@ -1,0 +1,67 @@
+/* The royal guide unfolds over the same inked controls on every island. */
+html.nocturne #loading.night-scroll{
+ background:radial-gradient(ellipse at 56% 43%,#692c50,#311d3a 51%,#141326 92%);color:#ffe5b0
+}
+html.nocturne .royal-guide{--gilt:#f5d7a3}
+html.nocturne .royal-guide .atlas{aspect-ratio:852/616}
+html.nocturne .royal-guide .chart{
+ background:linear-gradient(146deg,#58304bfa,#271b38fa 65%,#37233f);
+ border:2px solid #21162e;box-shadow:inset 0 0 0 2px #bb826d,0 4px #28213955
+}
+html.nocturne .chart .atlas button{
+ background:#321d38ee;color:#ffedc9;border-color:#ffd0a0;border-radius:13px 17px 12px 16px / 17px 14px 16px 12px
+}
+html.nocturne .chart .atlas button.veiled-hall{border-style:dashed}
+html.nocturne .lunar .atlas button.veiled-hall{background:#972e4b;border-style:solid;box-shadow:0 0 8px #ff806880}
+html.nocturne #moon-roads{color:#b4a9c4}
+html.nocturne .lunar #moon-roads{color:#ffda69}
+html.nocturne .chart .atlas button:is([aria-pressed=true],:hover,:focus-visible){background:#ffd697;color:#341930}
+html.nocturne .chart header button{color:#ffddb0;border-color:#c57e72}
+html.nocturne .chart footer{color:#edd8da;letter-spacing:0}
+html.nocturne body #world-link.voyage-dock #selene-walk{--travel:#b3cada}
+html.nocturne body #world-link.voyage-dock #moon-change{--travel:#ffcb90}
+html.nocturne body #world-link.voyage-dock #moon-change.by-day{--travel:#ee9d9f}
+.bridge-advice{
+ z-index:32;position:fixed;left:50%;top:max(12vh,82px);
+ background:#291933e8;color:#ffedc6;padding:7px 16px 8px;
+ border-radius:17px 24px 16px 21px / 23px 18px 23px 19px;
+ font:700 14px/1.5 var(--isle-type);text-align:center;
+ border:2px solid #18122a;box-shadow:inset 0 0 0 1px #d79974,0 3px 0 #130e2655;
+ pointer-events:none;transform:translateX(-50%);width:max-content;max-width:86vw
+}
+body:has(dialog[open],#climate[open]) .bridge-advice,body.reeling .bridge-advice{display:none}
+@media(max-width:860px){
+ html.nocturne body #world-link.voyage-dock #moon-change{padding:3px 7px}
+ #moon-change span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-width:740px){body:not(.walking) .bridge-advice{top:calc(var(--edge) + 146px)}}
+@media(max-width:472px){
+ html.nocturne body #world-link.voyage-dock{gap:3px;font-size:12px}
+ html.nocturne body #world-link.voyage-dock>button,html.nocturne body #world-link.voyage-dock>details>summary{
+   padding:4px 8px 6px;gap:3px;
+ }
+ html.nocturne body #world-link.voyage-dock #selene-walk{padding-inline:7px}
+ html.nocturne #open-atlas i,html.nocturne .royal-guide summary svg{display:none}
+ html.nocturne body #world-link.voyage-dock #open-atlas{font-size:0;gap:0;padding:2px 4px}
+}
+@media(max-width:343px){
+ html.nocturne body #world-link.voyage-dock{font-size:11px}
+ html.nocturne body #world-link.voyage-dock>details>summary{padding-inline:5px;gap:0}
+ html.nocturne #world-link.voyage-dock>details>summary:after{display:none}
+}
+
+html.nocturne #room-editor{
+ background:radial-gradient(ellipse at 50% 72%,#9e6b79 0%,#67435e 38%,#2a2746 84%,#1e1d36)
+}
+html.nocturne #room-editor:before{background:radial-gradient(ellipse min(44vw,48vh) 23% at 50% 63%,#150f29ad,transparent)}
+html.nocturne #room-editor :is(header>div,.room-tools,.room-list,output){
+ background-color:#302035f0;border-color:#231932;box-shadow:inset 0 0 0 1.7px #b97f72,0 4px #180e2280
+}
+
+/* Keep the shared cow unlock and lock indicator, with a local portrait. */
+html.nocturne .home .cow-art{
+ background:url('ui/vesper-calf.svg') center / contain no-repeat
+}
+html.nocturne .home .cow-art :is(.pebble,.shade,.face){visibility:hidden}
+html.nocturne .home:not(.free) .cow-art{filter:saturate(.78)}
+html.nocturne .home .badge:focus-visible{outline:2px solid #ffda87;outline-offset:1px;border-radius:40%}

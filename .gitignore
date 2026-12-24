@@ -1,0 +1,17 @@
+# Local model, offline inference runtime and generated packages
+/FireflyUnity/llama-*/
+/FireflyUnity/LocalChat/
+*.gguf
+*.zip
+*.log
+.env
+.env.*
+__pycache__/
+node_modules/
+*.key
+*.pem
+*.pfx
+*.keystore
+*.jks
+Thumbs.db
+.DS_Store

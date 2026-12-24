@@ -1,0 +1,115 @@
+/* The map folds into the same ink-and-gouache controls as the brush tray. */
+html body #world-link.voyage-dock{
+  --travel:#f8d894;
+  position:fixed;inset:calc(var(--edge,16px) + env(safe-area-inset-top,0px)) auto auto calc(var(--edge,16px) + 94px + env(safe-area-inset-left,0px));
+  align-items:center;justify-content:flex-start;gap:8px;flex-wrap:nowrap;
+  max-width:none;max-height:none;overflow:visible;z-index:4;
+  background:none;box-shadow:none;padding:0;border:0;border-radius:0;
+  font:700 15px/1.3 var(--isle-type);color:#2a253e;
+}
+html body #world-link.voyage-dock > :is(button,details>summary),
+html body #world-link.voyage-dock > details > summary{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  border:2.4px solid #262038;color:#2b2135;background:var(--travel);cursor:pointer;
+  padding:3px 12px 5px 7px;height:42px;box-sizing:border-box;white-space:nowrap;
+  border-radius:18px 21px 17px 20px / 22px 16px 22px 18px;
+  box-shadow:inset 1px 3px 0 #fff6, inset -1px -4px #652e462b,0 3px 0 #31253e63;
+  font:inherit;letter-spacing:.02em;transition:transform .14s ease-out,filter .14s;
+}
+#world-link.voyage-dock #open-atlas{transform:rotate(-1deg)}
+#open-atlas svg{width:32px;height:32px;transform:rotate(-6deg)}
+#open-atlas i{width:7px;height:7px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px);margin-left:2px}
+html body #world-link.voyage-dock>button:is(.atlas-walk,#selene-walk,#yun-walk){--travel:#a4d0bf;transform:rotate(1deg);padding:4px 12px 6px}
+#world-link .atlas-walk svg{width:27px;height:27px;margin:-2px -1px -2px -6px;transform:rotate(-8deg)}
+html body #world-link.voyage-dock>details>summary{--travel:#dec4e6;padding-left:12px}
+#world-link.voyage-dock>details>summary svg{color:#564064}
+#world-link.voyage-dock>details>summary::after{border-color:#332a45}
+html body #world-link.voyage-dock>button:is(:hover,:focus-visible),
+html body #world-link.voyage-dock>details>summary:is(:hover,:focus-visible){filter:brightness(1.09);translate:0 -2px}
+html body #world-link.voyage-dock>button:active,
+html body #world-link.voyage-dock>details>summary:active{translate:0 1px}
+#world-link.voyage-dock .chart{left:0;right:auto;max-height:calc(100dvh - 164px)}
+body:is(.walking,.finishing,.furnishing,.reeling) #world-link.voyage-dock,body:has(#climate[open],.picture-panel.open,.settings.open,#island-atlas[open]) #world-link.voyage-dock{visibility:hidden;pointer-events:none}
+#island-atlas{
+  --ink-map:#2d243c;--map-paper:#f9e5ba;
+  font:700 16px/1.2 var(--isle-type);color:var(--ink-map);
+  background:transparent;border:none;overflow:visible;
+  padding:0;margin:auto;max-width:none;max-height:none;
+  width:min(95vw,calc((100dvh - 46px)*1.777),1830px);
+  box-sizing:border-box;container-type:inline-size;
+}
+#island-atlas[open]{animation:atlas-unfurl .22s cubic-bezier(.18,.68,.26,1)}
+#island-atlas::backdrop{background:rgba(27,24,47,.65);backdrop-filter:blur(5px)}
+#island-atlas .atlas-sky{
+  position:relative;isolation:isolate;aspect-ratio:1672/941;
+  background:#96d2d7;box-shadow:0 0 0 4px var(--map-paper),0 0 0 7px var(--ink-map),0 10px 0 6px #241e3952;
+  border:3px solid var(--ink-map);border-radius:3% 2% 2.6% 2%/4% 4.5% 3% 4.2%;
+}
+#island-atlas .atlas-art{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;user-select:none;pointer-events:none}
+#island-atlas h2{
+  font-size:clamp(17px,2.2cqw,36px);letter-spacing:.13em;
+  position:absolute;top:1.6%;left:50%;transform:translateX(-50%) rotate(-1deg);
+  margin:0;white-space:nowrap;color:#fff0c1;z-index:2;
+  background:#4c5378;border:2.5px solid var(--ink-map);
+  border-radius:12% 9% 13% 10%/44% 35% 40% 33%;padding:.3em 1em .43em 1.1em;
+  box-shadow:inset 1px 2px #ffffff38,inset 0 -3px #241e413d,0 3px #3c335865;
+}
+#island-atlas h2::before,#island-atlas h2::after{content:"";position:absolute;top:32%;height:.45em;width:.45em;border:1px solid #2e263d;background:#f9bc64;transform:rotate(45deg)}
+#island-atlas h2::before{left:.32em}
+#island-atlas h2::after{right:.32em}
+#island-atlas .atlas-close{
+  position:absolute;right:.7%;top:1.1%;z-index:4;
+  display:grid;place-items:center;cursor:pointer;width:clamp(38px,4.2cqw,66px);aspect-ratio:1;
+  padding:0;background:#ef9677;border:2.5px solid var(--ink-map);color:var(--ink-map);
+  border-radius:51% 46% 49% 42%;box-shadow:inset 2px 3px #ffffff58,inset -1px -5px #94475552,0 3px #3423416b;
+}
+#island-atlas .atlas-close svg{width:60%;height:60%}
+#island-atlas .atlas-close:hover{background:#ffb684;transform:rotate(5deg)}
+#island-atlas .lands,#island-atlas .atlas-land,#island-atlas .atlas-land svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#island-atlas .atlas-land{--banner:#a8d7ad;display:block;outline:none;color:var(--ink-map);-webkit-tap-highlight-color:transparent}
+#island-atlas [data-world="yun"]{--banner:#f5b5ac}
+#island-atlas [data-world="throne"]{--banner:#e8aa7b}
+#island-atlas [data-world="selene"]{--banner:#c5b8e9}
+#island-atlas [data-world="local"]{--banner:#f7ce72}
+#island-atlas .atlas-land path{pointer-events:fill;fill:transparent;cursor:pointer}
+#island-atlas .land-label{
+  display:flex;position:absolute;left:var(--at-x);top:var(--at-y);pointer-events:auto;
+  align-items:center;justify-content:center;cursor:pointer;
+  transform:translate(-50%,-50%) rotate(-1deg);
+  padding:.36em .86em .52em;gap:.45em;line-height:1.2;
+  border:2.6px solid var(--ink-map);border-radius:10% 13% 11% 12%/42% 57% 43% 48%;
+  white-space:nowrap;background:var(--map-paper);letter-spacing:.04em;
+  box-shadow:inset 0 3px #fff8,inset 0 -3px #aa694641,0 4px #30263d5c;
+  font-size:clamp(14px,1.82cqw,27px);transition:transform .18s ease-out,box-shadow .18s;
+}
+#island-atlas .land-label small{font-size:.66em;background:var(--banner);border:1.5px solid;border-radius:8px 6px 8px 7px;padding:.19em .45em .25em;margin-left:-.4em;letter-spacing:0}
+#island-atlas .land-label i{position:absolute;right:-1.42em;top:-.98em;font-size:.59em;font-style:normal;color:#fff5ce;background:#435c54;letter-spacing:.06em;border:2px solid var(--ink-map);border-radius:15px;padding:.28em .53em;transform:rotate(6deg)}
+#island-atlas .atlas-land:nth-child(even) .land-label{rotate:1.7deg}
+#island-atlas .atlas-land[aria-current] .land-label{background:#ffda84}
+#island-atlas .atlas-land:is(:hover,:focus-visible) .land-label{background:#fff5d1;transform:translate(-50%,-58%) scale(1.055);box-shadow:inset 0 -4px #c08e6941,0 0 0 3px #ffdb86,0 5px 0 3px #30263d59}
+#island-atlas .atlas-land:active .land-label{transform:translate(-50%,-48%) scale(.99)}
+#island-atlas .old-voyages{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);z-index:3}
+#island-atlas .old-voyages summary{cursor:pointer;list-style:none;background:var(--map-paper);border:2px solid;border-radius:13px 16px 12px 18px;box-shadow:0 2px #3423414f;padding:5px 15px;font-size:14px}
+#island-atlas .old-voyages nav{display:grid;gap:6px;position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);padding:9px;background:#fae9c7;border:2px solid;border-radius:16px;max-height:58dvh;overflow:auto}
+#island-atlas .old-voyages a{color:#342342;text-decoration:none;text-align:center;white-space:nowrap;background:#d6cde8;padding:6px 10px;border:1.8px solid;border-radius:9px 13px 9px 11px;font-size:14px}
+#island-atlas .old-voyages a:hover{background:#fbc675}
+@keyframes atlas-unfurl{from{opacity:0;transform:translateY(8px) scale(.95)}to{opacity:1;transform:none}}
+@media(max-width:810px){
+ html body #world-link.voyage-dock{left:calc(var(--edge) + 79px);gap:6px;font-size:13px}
+ html body #world-link.voyage-dock>button,html body #world-link.voyage-dock>details>summary{height:37px}
+
+}
+@media(max-width:740px){
+ html body #world-link.voyage-dock{left:var(--edge);top:calc(var(--edge) + 96px + env(safe-area-inset-top))}
+ #world-link.voyage-dock .chart{max-height:calc(100dvh - 216px);width:min(90vw,373px)}
+ #island-atlas .land-label{font-size:clamp(12px,3cqw,15px);padding:.38em .6em .42em;gap:3px;border-width:2px}
+ #island-atlas h2{font-size:clamp(12px,3cqw,16px);top:-4%}
+ #island-atlas .land-label small{display:none}
+ #island-atlas .land-label i{font-size:10px;top:-1.38em;right:-.6em;padding:2px 5px}
+ #island-atlas .atlas-close{width:33px;top:-3%;right:-1.5%}
+ #island-atlas .old-voyages summary{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ #island-atlas[open]{animation:none}
+ #island-atlas .land-label,#world-link.voyage-dock *{transition:none!important}
+}

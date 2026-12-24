@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小岛引擎对照 · Three.js</title>
+<style>html,body{margin:0;height:100%;background:#b8ccce}body{display:grid;place-items:center}canvas{display:block;width:min(100vw,150vh);height:auto;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}</style></head>
+<body><canvas width="960" height="640" aria-label="方楼、圆塔与松树。横向拖动旋转，滚轮缩放。"></canvas>
+<script type="module">
+import {Y as THREE} from '../firefly/assets/chunk-42KUTVXZ.js';
+const data=await (await fetch('./Unity/Assets/Resources/Island.json')).json();
+const canvas=document.querySelector('canvas');
+const r=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
+r.setSize(data.width,data.height,false);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#b8ccce');
+const camera=new THREE.OrthographicCamera(),target=new THREE.Vector3(...data.target);
+const offset=new THREE.Vector3(...data.eye).sub(target);
+const radius=Math.hypot(offset.x,offset.z),startAngle=Math.atan2(offset.x,offset.z);
+const light=new THREE.DirectionalLight(0xfff0d8,2.05);light.position.set(...data.sun);light.castShadow=true;
+light.shadow.mapSize.set(1024,1024);
+Object.assign(light.shadow.camera,{left:-40,right:40,bottom:-40,top:40,near:1,far:130});
+light.shadow.bias=-.00025;light.shadow.normalBias=.042;
+scene.add(light,new THREE.HemisphereLight(0xfff6e4,0xb3b5b4,1.02));
+for(const batch of data.meshes){
+  const geom=new THREE.BufferGeometry();
+  geom.setAttribute('position',new THREE.Float32BufferAttribute(batch.positions,3));
+  geom.setAttribute('normal',new THREE.Float32BufferAttribute(batch.normals,3));
+  const mesh=new THREE.Mesh(geom,new THREE.MeshStandardMaterial({color:'#'+batch.color,roughness:1}));
+  mesh.castShadow=mesh.receiveShadow=true;scene.add(mesh);
+}
+let angle=startAngle, size=data.ortho, lastX=null;
+function draw(){
+  camera.position.set(target.x+radius*Math.sin(angle),target.y+offset.y,target.z+radius*Math.cos(angle));
+  camera.lookAt(target);camera.left=-size*1.5;camera.right=size*1.5;camera.top=size;camera.bottom=-size;
+  camera.near=.1;camera.far=220;camera.updateProjectionMatrix();r.render(scene,camera);
+}
+canvas.onpointerdown=e=>{lastX=e.clientX;canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(lastX!==null){angle-=(e.clientX-lastX)*.008;lastX=e.clientX;}};
+canvas.onpointerup=canvas.onpointercancel=()=>{lastX=null};
+canvas.onwheel=e=>{e.preventDefault();size=Math.max(12,Math.min(35,size*Math.exp(e.deltaY*.001)))};
+const params=new URLSearchParams(location.search);
+if(params.has('detail')){size=15;target.y=15;}
+let frame=0,last=0,next=0;const still=[],orbit=[];
+function tick(t){
+  // Match the standalone player's 60 Hz target even on high-refresh displays.
+  if(t+.25<next){requestAnimationFrame(tick);return;}
+  next=Math.max(next+1000/60,t);
+  if(params.has('bench')&&frame<480){
+    if(frame>=240)angle=startAngle+(frame-240)*Math.PI/360;
+    if(frame>60&&frame<240)still.push(t-last);
+    if(frame>300)orbit.push(t-last);
+    frame++;last=t;
+  }else if(params.has('bench')&&!window.benchResult){
+    const gl=r.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
+    window.benchResult={still,orbit,triangles:r.info.render.triangles,gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),lost:gl.isContextLost()};
+    angle=startAngle;
+  }
+  draw();window.sceneReady=true;requestAnimationFrame(tick);
+}requestAnimationFrame(tick);
+</script></body></html>

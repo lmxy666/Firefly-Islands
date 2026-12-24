@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>小岛存档 · 萤火群岛</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:4vh 16px;background:linear-gradient(163deg,#87aeb5,#adc9be 65%,#e6d1a1) fixed;color:#272038;font:16px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:690px;margin:auto}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+main>header a{color:inherit;text-decoration:none;font-weight:bold;padding:5px 0}
+a:hover{text-decoration:underline}
+#host{font-size:13px}
+section{margin-top:18px;padding:clamp(16px,4vw,32px);border-radius:32px 27px 30px 24px / 24px 33px 25px 32px;background:#353864;color:#fff1d6;border:3px solid #221d39;box-shadow:inset 0 3px #ffffff21,0 5px #251e3a88}
+h1{font-size:29px;margin:0;letter-spacing:.06em}
+p{font-size:14px;margin:12px 0 18px}
+section p,section small{color:#e3e2f4}
+section header small{color:#ffdfa1;font-weight:bold}
+svg{width:120px;height:73px}
+nav{gap:4px;padding:5px;border-radius:17px;margin:12px 0;border:2px solid #211b37;background:#242445}
+button,label,summary{cursor:pointer}
+button{font:inherit;font-weight:600;padding:9px 17px}
+nav button{flex:1}
+button,#items label{background:#505585;color:#fff1d6;border:2px solid #211b37;box-shadow:inset 0 2px #ffffff23,inset 0 -3px #24153a40;border-radius:14px 16px 12px 16px/16px 14px 17px 12px}
+nav button[aria-pressed=true],#commit{background:#ffdf9f;color:#291f39;box-shadow:inset 0 2px #ffffff5c,inset 0 -3px #bd785a85}
+button:hover:enabled{filter:brightness(1.12)}
+:focus-visible{outline:3px solid #a9f4e3;outline-offset:3px}
+main>header a:focus-visible{outline-color:#30243a}
+button:disabled{opacity:.55;cursor:default}
+#items,#legacy div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#items{margin:12px 0 20px}
+label{display:flex;align-items:center;gap:10px;font-size:15px}
+#items label{padding:10px 12px}
+#items label:has(:checked){background:#354f58;border-color:#93d7be}
+#items label span{overflow-wrap:anywhere}
+input{accent-color:#abe5bd;width:18px;height:18px;flex:none;margin:0}
+#items small{font-size:12px;display:block}
+.warn{color:#ffce91}
+#result{font-size:14px;color:#aae5c6;overflow-wrap:anywhere}
+#result.bad{color:#ffc5a9}
+#result:not(:empty){margin-top:18px;border-top:1px solid #77799c;padding-top:14px}
+#choose{width:100%;padding:24px 12px;border:2px dashed #9eb2ca}
+#items #legacy{grid-column:1/-1}
+#legacy summary{padding:.5rem .15rem;font-weight:600;color:#f7dbac}
+[hidden]{display:none!important}
+@media(max-width:550px){#items,#legacy div{grid-template-columns:1fr}svg{width:88px}body{padding-top:16px}}
+</style>
+<main>
+<header><a href="/firefly/index.html">← 回到小岛</a><span id="host"></span></header>
+<section>
+<header>
+<div><small>萤火群岛</small><h1>小岛存档</h1></div>
+<svg viewBox="0 0 126 76" aria-hidden="true" stroke="#181c35" stroke-width="2.2" stroke-linejoin="round">
+<circle fill="#ffe099" cx="94" cy="23" r="18"/>
+<path fill="#8979a4" d="M15 48Q25 68 49 68L63 74 74 69Q103 70 110 48Z"/>
+<ellipse fill="#81b28e" cx="62" cy="46" rx="49" ry="13"/>
+<path fill="#4e9384" d="M18 45L25 34H20L32 11 44 34H39L47 45Z M83 46L88 38H84L94 22 104 38H100L106 46Z"/>
+<path fill="#f3cd98" d="M43 48V29L60 16 77 29V48Z"/>
+<path fill="#df8466" d="M37 30L60 9 83 30 75 31 60 19 45 31Z"/>
+<path fill="#725670" d="M54 48V38Q60 30 66 38V48Z"/>
+<path fill="#ffdf8a" stroke="none" d="M11 14L13 20 19 22 13 24 11 30 9 24 3 22 9 20Z M116 39L118 43 122 45 118 47 116 51 114 47 110 45 114 43Z"/>
+</svg>
+</header>
+<nav><button id="out">导出备份</button><button id="in">导入备份</button></nav>
+<p id="hint"></p>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<button id="choose">选择本机的 JSON 备份文件</button>
+<div id="items"></div>
+<footer><label><input type="checkbox" id="all">全选</label><button id="commit"></button></footer>
+<div role="status" id="result"></div>
+</section>
+<p>只处理你选择的游戏数据。文件保存在本机，转移前请关闭其他正在编辑小岛的页面。</p>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+el('host').textContent=location.host;
+const format='firefly-save-transfer',slots=new Map(),types=new Map();
+function group(title,description,rows){
+  slots.set(title,{description,keys:Object.keys(rows)});
+  for(const [key,type] of Object.entries(rows))types.set(key,{title,type});
+}
+function island(title,id,sky){
+  const key='cottage-island-'+id;
+  const runoff=sky.startsWith('local-')?'firefly-local':sky.startsWith('workshop-')?'firefly-workshop':key;
+  group(title,'建造、季节、流水、故事与对话',{[key]:'world',[key+'-chronicle-v1']:'chronicle',['firefly-'+sky]:'sky',[runoff+'-runoff-depth']:'water'});
+}
+island('我的岛屿','garden','local-sky-v1');
+island('柳湾','willow-v2','willow-sky-v2');
+island('星月林庭','grove-v1','grove-sky-v1');
+island('月瀑王都','selene-v1','selene-sky-v1');
+island('初代云上仙境','yun-v1','yun-sky-v1');
+island('云上仙境','yun-v2','yun-sky-v2');
+island('血月古堡','nocturne-v1','nocturne-sky-v1');
+island('暮溪镇','willowbrook-v1','willowbrook-sky-v1');
+island('建筑体验岛','workshop-v1','workshop-sky-v1');
+island('烬铁王座','iron-throne-v3','throne-sky-v3');
+island('烬炉堡','ember-v2','ember-sky-v1');
+group('游戏设置','画质、光照、音量',{'cottage-island-settings':'settings','cottage-picture-v1':'picture',
+  'firefly-local-pond-reflections':'switch','firefly-local-island-lighting':'switch'});
+group('小牛','伙伴、草地、饮水记录',{'cottage-island-cow':'cow','cottage-island-grazed':'cover','cottage-island-sips':'sips'});
+island('旧版柳湾','willow-v1','willow-sky-v1');
+island('旧版烬铁王座 · 山脉','iron-throne-v2','throne-sky-v2');
+island('旧版烬铁王座 · 初版','iron-throne-v1','throne-sky-v1');
+group('旧版烬炉堡','早期独立场景',{'cottage-island-ember-v1':'legacy'});
+
+// Read only explicitly selected keys. Never enumerate localStorage or accept arbitrary destinations.
+const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const point=x=>Number.isFinite(x?.x)&&Number.isFinite(x?.z)&&Math.max(Math.abs(x.x),Math.abs(x.z))<10000;
+const vector=(x,n)=>Array.isArray(x)&&x.length===n&&x.every(Number.isFinite);
+const tools=new Set('grass flowers bush tree stone road water erase campfire fence shed window soilblock villager airport bridge'.split(' '));
+function entry(x){
+  if(x==='undo'||x==='redo')return true;
+  if(!object(x)||!tools.has(x.tool)||!Number.isSafeInteger(x.seed))return false;
+  if(x.skySite){
+    const p=x.skySite;
+    if(x.tool!=='soilblock'||!object(p))return false;
+    if(p.remove!==undefined)return Number.isSafeInteger(p.remove)&&p.remove>0;
+    return Number.isSafeInteger(p.id)&&p.id>0&&point(p)&&Math.max(Math.abs(p.x),Math.abs(p.z))<3000&&
+      Number.isFinite(p.angle)&&Number.isFinite(p.y)&&p.y>=-40&&p.y<=290&&Number.isFinite(p.size)&&
+      (['meadow','ridge','crag','saddle'].includes(p.kind)?p.size>=15&&p.size<=78:
+      'pine basalt bell shard citadel snowcap grovelet falls pavilion gate stall lamp grave pool chapel archive well market streetlamp anvil beacon crystals moonarch starlily spring'.split(' ').includes(p.kind)&&p.size>=.55&&p.size<=1.55);
+  }
+  if(x.airSite)return x.tool==='airport'&&point(x.airSite);
+  if(x.bridgeSite)return x.tool==='bridge'&&point(x.bridgeSite.a)&&point(x.bridgeSite.b);
+  if(x.workPoint)return point(x.workPoint)&&Number.isFinite(x.workPoint.size);
+  if(x.resident)return x.tool==='villager'&&(Number.isSafeInteger(x.resident.remove)||
+    (point(x.resident)&&Number.isSafeInteger(x.resident.id)));
+  if(x.houseSite||x.houseEdit){
+    const h=x.houseSite||x.houseEdit;
+    return ['shed','window'].includes(x.tool)&&point(h)&&object(h.form)&&
+      (!x.houseSite||(Number.isFinite(h.yaw)&&h.size>0&&h.size<1000))&&(!h.pose||point(h.pose));
+  }
+  return x.pick?.tool===x.tool&&Array.isArray(x.stamps)&&x.stamps.every(v=>
+    vector(v,6)||(vector(v,3)&&vector(x.way,3)))&&
+    [x.sites,x.roadHits,x.flowHits].every(a=>a==null||Array.isArray(a)&&a.every(v=>vector(v,2)))&&
+    (x.soilHits==null||Array.isArray(x.soilHits)&&x.soilHits.every(v=>vector(v,3)));
+}
+function safeTree(x,depth=0){
+  if(depth>32||typeof x==='number'&&!Number.isFinite(x))return false;
+  if(typeof x==='string')return !/[<>\u0000]/.test(x);
+  if(Array.isArray(x))return x.every(v=>safeTree(v,depth+1));
+  if(object(x))return Object.keys(x).every(k=>!['__proto__','prototype','constructor'].includes(k)&&
+    !/[<>\u0000]/.test(k)&&safeTree(x[k],depth+1));
+  return true;
+}
+function valid(type,value){
+  if(typeof value!=='string')return false;
+  if(type==='switch')return value==='on'||value==='off';
+  if(type==='cover')return /^\d{1,16}:\d+$/.test(value);
+  const doc=JSON.parse(value);
+  if(type==='chronicle'){
+    const each=(items,test)=>object(items)&&Object.entries(items).every(([id,x])=>/^-?\d+$/.test(id)&&test(x));
+    return object(doc)&&doc.v===1&&typeof doc.story==='string'&&doc.story.length<=1100&&
+      Object.keys(doc).every(k=>['v','story','profiles','chats','start','seen'].includes(k))&&
+      each(doc.profiles,p=>object(p)&&Object.keys(p).every(k=>['name','role','traits'].includes(k)&&typeof p[k]==='string'&&p[k].length<=180))&&
+      each(doc.chats,c=>Array.isArray(c)&&c.length<=8&&c.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(t=>typeof t==='string'&&t.length<2000)))&&
+      each(doc.start??{},x=>Number.isInteger(x)&&x>=0&&x<=8)&&each(doc.seen??{},Number.isFinite);
+  }
+  if(!object(doc)||!safeTree(doc))return false;
+  switch(type){
+    case 'world':case 'legacy':
+      return doc.v===1&&Array.isArray(doc.entries)&&(doc.order==null||object(doc.order))&&
+        doc.entries.every(type==='world'?entry:x=>object(x)&&(typeof x.remove==='string'||
+        point(x.add)&&typeof x.add.id==='string'&&typeof x.add.type==='string'&&Array.isArray(x.clear)));
+    case 'sky':return Number.isFinite(doc.minutes)&&doc.minutes>=0&&['auto','clear','cloud','rain'].includes(doc.weather);
+    case 'water':return typeof doc.key==='string'&&doc.key.split(',').length===7&&
+      Array.isArray(doc.water)&&doc.water.length%2===0&&doc.water.every(n=>Number.isFinite(n)&&n>=0)&&Number.isFinite(doc.drained);
+    case 'settings':return ['auto','low','medium','high'].includes(doc.quality)&&Number.isFinite(doc.cap);
+    case 'picture':return ['auto','low','medium','high'].includes(doc.mode)&&object(doc.options);
+    case 'sips':return doc.v===2&&Array.isArray(doc.list)&&doc.list.every(row=>vector(row,3));
+    case 'cow':return Object.keys(doc).every(k=>['free','spot','bond','mates'].includes(k))&&typeof doc.free==='boolean';
+  }
+}
+function validate(values){
+  if(!object(values)||!Object.keys(values).length)throw Error('备份中没有存档。');
+  for(const [key,value] of Object.entries(values)){
+    const meta=types.get(key);
+    if(!meta)throw Error('发现未知的存档项目，已取消。');
+    try{if(valid(meta.type,value))continue;}catch{}
+    throw Error('「'+meta.title+'」的存档格式不兼容，已取消。');
+  }
+  return values;
+}
+function decode(text,name){
+  let data;
+  try{data=JSON.parse(text);}catch{throw Error('无法读取 JSON，请选择小岛备份文件。');}
+  if(data?.format===format&&data.version===1)return validate(data.values);
+  // Original save warning dialog downloads <key>-<timestamp>.json.
+  const key=name.match(/^(.+)-\d{10,16}(?: \(\d+\))?\.json$/i)?.[1];
+  if(data?.v===1&&['world','legacy'].includes(types.get(key)?.type))return validate({[key]:text});
+  throw Error('请使用这里导出的文件，或保留原文件名的游戏单岛备份。');
+}
+function download(values,tag){
+  const now=new Date().toISOString();
+  const blob=new Blob([JSON.stringify({format,version:1,created:now,values})],{type:'application/json'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);
+  link.download='Firefly-'+tag+'-'+now.replace(/[:.]/g,'-')+'.json';
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+
+const items=el('items'),commit=el('commit'),file=el('file'),all=el('all');
+let incoming=null,originals=null,importing=false,reading=0;
+const boxes=()=>[...items.querySelectorAll('input:enabled')];
+const chosen=()=>boxes().filter(b=>b.checked);
+function message(text,bad=false){
+  el('result').textContent=text;
+  el('result').classList.toggle('bad',bad);
+}
+function row(title,note,key,checked=false,disabled=false,conflict=false){
+  const label=document.createElement('label'),input=document.createElement('input'),span=document.createElement('span'),detail=document.createElement('small');
+  input.type='checkbox';input.value=key;input.checked=checked;input.disabled=disabled;
+  span.textContent=title;detail.textContent=note;if(conflict)detail.className='warn';
+  span.append(detail);label.append(input,span);items.append(label);
+}
+function update(){
+  const n=chosen().length;
+  commit.disabled=!n;commit.textContent=(importing?'导入':'导出')+'所选'+(n?' · '+n:'');
+  all.checked=n>0&&n===boxes().length;all.indeterminate=n>0&&!all.checked;
+  all.parentElement.parentElement.hidden=!boxes().length;
+}
+function show(mode){
+  importing=mode;reading++;incoming=originals=null;items.replaceChildren();message('');file.value='';
+  el('out').setAttribute('aria-pressed',String(!mode));el('in').setAttribute('aria-pressed',String(mode));
+  el('choose').hidden=!mode;
+  el('hint').textContent=mode?'先选择文件，再确认要导入的项目。已有数据默认保留。':
+    '在原来玩游戏的浏览器中选择小岛。导出后，在目标游戏的「导入备份」里打开文件。';
+  if(!mode){
+    const current=['我的岛屿','暮溪镇','烬铁王座','月瀑王都','云上仙境','血月古堡','游戏设置','小牛'];
+    for(const title of current)row(title,slots.get(title).description,title);
+    const old=document.createElement('details'),note=document.createElement('summary'),list=document.createElement('div');
+    old.id='legacy';note.textContent='旧版岛屿备份';old.append(note,list);
+    for(const [title,slot] of slots)if(!current.includes(title)){
+      row(title,slot.description,title);list.append(items.lastChild);
+    }
+    items.append(old);
+  }
+  update();
+}
+el('out').onclick=()=>show(false);el('in').onclick=()=>show(true);
+items.onchange=update;all.onchange=()=>{for(const b of boxes())b.checked=all.checked;if(el('legacy')&&all.checked)el('legacy').open=true;update();};
+el('choose').onclick=()=>file.click();
+const labels={chronicle:'背景与对话',world:'建造',legacy:'建造',sky:'季节',water:'流水',settings:'声音与画面',picture:'画质',switch:'光照',cover:'草地',cow:'伙伴',sips:'饮水'};
+file.onchange=async()=>{
+  const f=file.files[0];if(!f)return;
+  show(true);const token=reading;
+  try{
+    if(f.size>24*1024*1024)throw Error('文件太大，请选择 24 MB 以内的小岛备份。');
+    const text=await f.text();if(token!==reading)return;
+    incoming=decode(text,f.name);
+    originals=Object.fromEntries(Object.keys(incoming).map(key=>[key,localStorage.getItem(key)]));
+    for(const [key,value] of Object.entries(incoming)){
+      const {title,type}=types.get(key),same=originals[key]===value,exists=originals[key]!==null;
+      const kind=key==='firefly-local-pond-reflections'?'水面反射':labels[type];
+      row(title+' · '+kind,same?'已是相同存档':exists?'已有存档，选中将替换':'可导入',key,!exists,same,exists&&!same);
+    }
+    message(f.name+' · '+(boxes().length?'确认勾选后再导入。':'所有项目都与本机相同。'));update();
+  }catch(e){message(e.message,true);}
+};
+// Use the same lock names as island-save.js. Roll back managed writes on quota errors.
+async function store(keys,source,before){
+  const sorted=keys.slice().sort();
+  function apply(){
+    if(keys.some(k=>localStorage.getItem(k)!==before[k]))throw Error('本机存档已变化，请重新选择文件。');
+    const written=[];
+    try{
+      for(const key of keys){localStorage.setItem(key,source[key]);written.push(key);}
+    }catch{
+      for(const key of written.reverse()){
+        if(localStorage.getItem(key)!==source[key])continue;
+        if(before[key]===null)localStorage.removeItem(key);else localStorage.setItem(key,before[key]);
+      }
+      throw Error('存储空间不足或写入受限，已撤回本次写入。');
+    }
+  }
+  function lock(i){return navigator.locks&&i<sorted.length?navigator.locks.request(sorted[i],()=>lock(i+1)):apply();}
+  return lock(0);
+}
+commit.onclick=async()=>{
+  const keys=chosen().map(b=>b.value);
+  if(!keys.length)return;
+  try{
+    if(!importing){
+      const values={};
+      for(const title of keys)for(const key of slots.get(title).keys){
+        const raw=localStorage.getItem(key);if(raw!==null)values[key]=raw;
+      }
+      const count=Object.keys(values).length;
+      if(!count)throw Error('所选项目还没有存档，请检查浏览器及上方地址是否与原来一致。');
+      download(validate(values),'backup');message('已请求下载 '+count+' 项数据，请保留下载的 JSON 文件。');return;
+    }
+    const conflicts=keys.filter(k=>originals[k]!==null);
+    if(conflicts.length){
+      if(!confirm('将替换 '+conflicts.length+' 项本机数据。先下载替换前的备份吗？取消则不做任何更改。'))return;
+      download(validate(Object.fromEntries(conflicts.map(k=>[k,originals[k]]))),'before-import');
+      if(!confirm('请确认替换前的备份已保存。继续导入并替换所选数据吗？'))return;
+    }
+    commit.disabled=true;
+    await store(keys,incoming,originals);
+    show(true);message('已导入 '+keys.length+' 项数据。回到小岛后打开对应的世界即可。');
+  }catch(e){message(e.message,true);update();}
+};
+show(location.hash==='#import');
+</script>
+</html>
