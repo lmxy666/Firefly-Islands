@@ -4,9 +4,12 @@
 
 ## 下载游戏 · Windows 64 位
 
-**[下载轻量版（47 MB）](https://github.com/lmxy666/Firefly-Islands/releases/latest/download/Firefly-Win64-Lite.zip)**　·　[查看最新发行版](https://github.com/lmxy666/Firefly-Islands/releases/latest)
+| 下载 | 大小 | 包含内容 |
+| --- | --- | --- |
+| **[完整版](https://github.com/lmxy666/Firefly-Islands/releases/latest/download/Firefly-Win64.zip)** | 1.20 GB | 全部地图和建造工具，附带离线中文模型，可与居民对话、润色故事 |
+| **[轻量版](https://github.com/lmxy666/Firefly-Islands/releases/latest/download/Firefly-Win64-Lite.zip)** | 47 MB | 同样的地图和建造工具，不含本地模型和推理组件 |
 
-轻量版包含所有地图与建造工具，不含离线模型对话和故事润色。
+两版任选其一即可。[查看最新发行说明](https://github.com/lmxy666/Firefly-Islands/releases/latest)
 
 1. 下载上方游戏包，右键选择「全部解压」。GitHub 的「Code → Download ZIP」只提供源码。
 2. 双击「启动我的小岛.cmd」，或直接运行 `Player/Firefly.exe`。请保留完整的 `Player` 目录。
