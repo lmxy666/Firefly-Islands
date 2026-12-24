@@ -2,6 +2,18 @@
 
 在浮空岛上塑造地形、建造房屋、布置室内，或切到第一人称，沿着村道探索五个种族的聚落。
 
+## 下载游戏 · Windows 64 位
+
+**[下载轻量版（47 MB）](https://github.com/lmxy666/Firefly-Islands/releases/latest/download/Firefly-Win64-Lite.zip)**　·　[查看最新发行版](https://github.com/lmxy666/Firefly-Islands/releases/latest)
+
+轻量版包含所有地图与建造工具，不含离线模型对话和故事润色。
+
+1. 下载上方游戏包，右键选择「全部解压」。GitHub 的「Code → Download ZIP」只提供源码。
+2. 双击「启动我的小岛.cmd」，或直接运行 `Player/Firefly.exe`。请保留完整的 `Player` 目录。
+3. 点击左上角的岛名打开地图，选择想去的岛屿。按 F11 切换全屏。游戏自动保存进度。
+
+运行游戏需要 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)，无需安装 Unity 编辑器或 Python。
+
 ## 运行网页版
 
 在 Windows 上安装 Python 3 后，双击 `FireflyLocal/启动小岛.cmd`。也可以从仓库根目录运行以下命令。
